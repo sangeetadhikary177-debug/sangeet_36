@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Who I've messaged</title>
+<style>
+  :root {
+    --bg: #f7f5ee;
+    --surface: #ffffff;
+    --surface-2: #f0eee3;
+    --text: #2b2f28;
+    --text-muted: #6b7264;
+    --border: #e2ddcf;
+    --accent: #5c7a5e;
+    --accent-strong: #3f5b41;
+    --accent-contrast: #ffffff;
+    --accent-tint: #e7ede3;
+    --danger: #a8493f;
+    --danger-tint: #f5e6e3;
+    --focus: #3f5b41;
+    --radius: 10px;
+    --radius-sm: 8px;
+    --shadow-fab: 0 2px 8px rgba(60, 70, 55, 0.25);
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1e19;
+      --surface: #242820;
+      --surface-2: #2c3126;
+      --text: #e9e7db;
+      --text-muted: #a2a894;
+      --border: #3a3f33;
+      --accent: #8fb28f;
+      --accent-strong: #b3d1b0;
+      --accent-contrast: #16291a;
+      --accent-tint: #26332a;
+      --danger: #d98f86;
+      --danger-tint: #3a2724;
+      --focus: #b3d1b0;
+      --shadow-fab: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+  }
+  * , *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-strong); }
+  .app {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  .app-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  .fab {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-fab);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fab:hover { background: var(--accent-strong); }
+  .summary-line {
+    margin: 14px 0 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+  .status-note {
+    margin: 6px 0 0;
+    color: var(--accent-strong);
+    font-size: 0.88rem;
+  }
+  .status-note:empty { display: none; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .search-input {
+    flex: 1 1 220px;
+  }
+  .profession-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1 1 220px;
+  }
+  .profession-filter select { flex: 1 1 180px; }
+  #professionCustomFilterText { flex: 1 1 160px; }
+
+  input[type="text"], input[type="search"], input[type="url"], select, textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+  }
+  textarea { width: 100%; resize: vertical; }
+
+  .segmented {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    flex: none;
+  }
+  .seg-btn {
+    border: none;
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+  .seg-btn.active {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .ledger-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  table.ledger { width: 100%; border-collapse: collapse; }
+  table.ledger thead th {
+    text-align: left;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  table.ledger tbody tr.row { border-bottom: 1px solid var(--border); }
+  table.ledger tbody tr.row:last-child { border-bottom: none; }
+  table.ledger tbody tr.row:hover { background: var(--surface-2); }
+  table.ledger td.cell {
+    padding: 14px 16px;
+    vertical-align: middle;
+    font-size: 0.95rem;
+  }
+  .cell-label { display: none; }
+  .muted { color: var(--text-muted); font-style: italic; }
+
+  .chip {
+    --h: 150;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: hsl(var(--hue, var(--h)) 55% 92%);
+    color: hsl(var(--hue, var(--h)) 45% 30%);
+    border: 1px solid hsl(var(--hue, var(--h)) 45% 82%);
+    white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip {
+      background: hsl(var(--hue, var(--h)) 32% 22%);
+      color: hsl(var(--hue, var(--h)) 55% 84%);
+      border-color: hsl(var(--hue, var(--h)) 32% 32%);
+    }
+  }
+  .chip.chip-custom {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border-color: var(--border);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); flex: none; }
+  .status-pill.is-accepted { background: var(--accent-tint); border-color: var(--accent); }
+  .status-pill.is-accepted .dot { background: var(--accent-strong); }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  .btn {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+  .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .btn-danger-ghost { color: var(--danger); border-color: var(--border); background: transparent; }
+  .btn-danger-ghost.armed { background: var(--danger-tint); border-color: var(--danger); }
+
+  .editor-row td { background: var(--surface-2); padding: 18px 16px; }
+  .editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--text-muted); }
+  .field input, .field select { width: 100%; }
+  .field-checkbox { flex-direction: row; align-items: center; gap: 8px; font-size: 0.95rem; color: var(--text); }
+  .field-checkbox input { width: auto; }
+  .profession-custom-wrap[hidden] { display: none; }
+  .editor-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+  .editor-actions-right { display: flex; gap: 10px; }
+
+  .empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .empty-state p { margin: 0 0 16px; }
+
+  .data-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .cloud-panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .cloud-panel h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 8px; }
+  .cloud-steps { padding-left: 20px; color: var(--text-muted); }
+  .cloud-steps li { margin-bottom: 6px; }
+  .code-block {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .small { font-size: 0.82rem; }
+  .cloud-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+  .toast-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1000;
+    align-items: center;
+  }
+  .toast {
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fab, .btn, .status-pill, .seg-btn, .icon-btn { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+    .toast { transition: opacity 0.25s ease, transform 0.25s ease; }
+  }
+
+  @media (max-width: 860px) {
+    table.ledger thead { display: none; }
+    table.ledger, table.ledger tbody, table.ledger tr.row, table.ledger td.cell { display: block; width: 100%; }
+    table.ledger tr.row { padding: 12px 16px; }
+    table.ledger td.cell { padding: 6px 0; border: none; }
+    .cell-label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 2px; }
+    .cell-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .editor-row td { display: block; padding: 16px; }
+    .editor-grid { grid-template-columns: 1fr; }
+    .header-top { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="header-top">
+      <h1>Who I've messaged</h1>
+      <button type="button" id="addBtn" class="fab" aria-label="Add a new person">+</button>
+    </div>
+    <p id="summaryLine" class="summary-line" aria-live="polite"></p>
+    <p id="statusNote" class="status-note" aria-live="polite" hidden></p>
+  </header>
+
+  <section class="controls" aria-label="Filters">
+    <input type="search" id="searchInput" class="search-input" placeholder="Search company, profession, or name…" aria-label="Search">
+    <div class="profession-filter">
+      <select id="professionFilter" aria-label="Filter by profession"></select>
+      <input type="text" id="professionCustomFilterText" placeholder="Type a profession to match…" hidden aria-label="Custom profession filter text">
+    </div>
+    <div class="segmented" role="group" aria-label="Filter by request status">
+      <button type="button" class="seg-btn active" data-status="all" aria-pressed="true">All</button>
+      <button type="button" class="seg-btn" data-status="accepted" aria-pressed="false">Accepted</button>
+      <button type="button" class="seg-btn" data-status="not-accepted" aria-pressed="false">Not accepted</button>
+    </div>
+  </section>
+
+  <section class="ledger-wrap">
+    <div id="emptyState" class="empty-state" hidden>
+      <p>You haven't messaged anyone yet.</p>
+      <button type="button" id="emptyStateAddBtn" class="btn btn-primary">Add the first person</button>
+    </div>
+    <div id="noMatchState" class="empty-state" hidden>
+      <p>No entries match this search.</p>
+    </div>
+    <table class="ledger" id="ledgerTable" hidden>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Profession</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ledgerBody"></tbody>
+    </table>
+  </section>
+
+  <section class="data-tools">
+    <button type="button" id="downloadBackupBtn" class="btn btn-ghost">Download backup</button>
+    <button type="button" id="restoreBackupBtn" class="btn btn-ghost">Restore backup</button>
+    <input type="file" id="restoreFileInput" accept="application/json" hidden>
+    <button type="button" id="cloudSyncToggleBtn" class="btn btn-ghost">Cloud sync</button>
+  </section>
+
+  <div id="cloudPanel" class="cloud-panel" hidden>
+    <h2>Cloud sync</h2>
+    <p class="muted">Optional. Sync this list live across your devices using your own free Firebase project. Nothing leaves your browser until you connect.</p>
+    <ol class="cloud-steps">
+      <li>Go to <code>console.firebase.google.com</code> and create a free project.</li>
+      <li>Open <strong>Build → Firestore Database</strong> and click <strong>Create database</strong>.</li>
+      <li>Open <strong>Project settings → General</strong>, scroll to "Your apps", and add a Web app (the <code>&lt;/&gt;</code> icon).</li>
+      <li>Copy the <code>firebaseConfig</code> object it gives you and paste it below.</li>
+    </ol>
+    <p class="muted small">Suggested Firestore rules (paste into <strong>Firestore → Rules</strong>):</p>
+    <pre class="code-block"><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /who_i_messaged_entries/{doc} {
+      allow read, write: if true;
+    }
+  }
+}</code></pre>
+    <p class="muted small">⚠ These rules let anyone with your config read and write this collection. That's fine for a private personal tracker, but avoid pasting sensitive information into it.</p>
+    <label class="field">
+      <span>Firebase config (paste the whole object)</span>
+      <textarea id="cloudConfigInput" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}'></textarea>
+    </label>
+    <div class="cloud-actions">
+      <button type="button" id="cloudConnectBtn" class="btn btn-primary">Connect</button>
+      <button type="button" id="cloudDisconnectBtn" class="btn btn-ghost" hidden>Disconnect</button>
+    </div>
+    <p id="cloudConnectionState" class="muted small"></p>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'who-i-messaged:entries:v1';
+  var CLOUD_CONFIG_KEY = 'who-i-messaged:cloud-config:v1';
+
+  var PROFESSION_PRESETS = [
+    { key: 'sales-crm', label: 'Sales Manager / CRM Administrator', hue: 205 },
+    { key: 'inventory', label: 'Inventory / Catalog Manager (E-commerce)', hue: 26 },
+    { key: 'marketing', label: 'Marketing Manager / Marketing Ops', hue: 291 },
+    { key: 'ops', label: 'Ops Manager', hue: 168 },
+    { key: 'finance', label: 'Finance Manager / Accountant', hue: 48 },
+    { key: 'support', label: 'Support Manager', hue: 340 },
+    { key: 'hr', label: 'HR Manager / Recruitment Coordinator', hue: 255 }
+  ];
+
+  var ICON_PENCIL = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M14.7 2.3a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4L7 15.9l-3.5.8a.7.7 0 0 1-.8-.8l.8-3.5L14.7 2.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  var ICON_PLUS = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+  var state = {
+    entries: [],
+    filters: { search: '', profession: { type: 'all' }, professionCustomText: '', status: 'all' }
+  };
+  var activeEditor = null;
+  var cloud = { app: null, db: null, collection: null, unsubscribe: null };
+
+  // ---------- utilities ----------
+
+  function makeId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function sanitizeUrl(url) {
+    if (!url) return '';
+    var trimmed = String(url).trim();
+    if (!trimmed) return '';
+    try {
+      var withScheme = /^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : 'https://' + trimmed;
+      var u = new URL(withScheme);
+      if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      return '';
+    } catch (err) {
+      return '';
+    }
+  }
+
+  function extractSlugName(url, kind) {
+    var safe = sanitizeUrl(url);
+    if (!safe) return '';
+    var path;
+    try { path = new URL(safe).pathname; } catch (err) { return ''; }
+    var marker = '/' + kind + '/';
+    var idx = path.indexOf(marker);
+    if (idx === -1) return '';
+    var slug = path.slice(idx + marker.length).split('/')[0];
+    try { slug = decodeURIComponent(slug || ''); } catch (err) { /* keep as-is */ }
+    if (!slug) return '';
+    var parts = slug.split('-').filter(Boolean);
+    if (parts.length > 1) {
+      var last = parts[parts.length - 1];
+      if (/^[0-9a-f]{6,}$/i.test(last) || /^\d+$/.test(last)) {
+        parts = parts.slice(0, -1);
+      }
+    }
+    if (!parts.length) return '';
+    return parts.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(' ');
+  }
+
+  function hueForPreset(key) {
+    var p = PROFESSION_PRESETS.filter(function (p) { return p.key === key; })[0];
+    return p ? p.hue : 150;
+  }
+
+  function normalizeEntry(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var id = (typeof raw.id === 'string' && raw.id) ? raw.id : makeId();
+    var professionPreset = null;
+    if (typeof raw.professionPreset === 'string' && PROFESSION_PRESETS.some(function (p) { return p.key === raw.professionPreset; })) {
+      professionPreset = raw.professionPreset;
+    }
+    return {
+      id: id,
+      company: typeof raw.company === 'string' ? raw.company : '',
+      companyUrl: typeof raw.companyUrl === 'string' ? raw.companyUrl : '',
+      profession: typeof raw.profession === 'string' ? raw.profession : '',
+      professionPreset: professionPreset,
+      name: typeof raw.name === 'string' ? raw.name : '',
+      nameUrl: typeof raw.nameUrl === 'string' ? raw.nameUrl : '',
+      accepted: !!raw.accepted,
+      created: typeof raw.created === 'number' ? raw.created : Date.now()
+    };
+  }
+
+  function sortEntries(a, b) { return b.created - a.created; }
+
+  // ---------- persistence (local) ----------
+
+  function loadLocalEntries() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map(normalizeEntry).filter(Boolean);
+    } catch (err) {
+      console.error(err);
+      return [];
+    }
+  }
+
+  function saveLocalEntries(entries) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    } catch (err) {
+      console.error(err);
+      toast('Could not save locally — your browser storage may be full.');
+    }
+  }
+
+  function persistAfterChange(entry, kind) {
+    saveLocalEntries(state.entries);
+    if (cloud.collection) {
+      try {
+        if (kind === 'delete') {
+          cloud.collection.doc(entry.id).delete().catch(onCloudWriteError);
+        } else {
+          cloud.collection.doc(entry.id).set(entry).catch(onCloudWriteError);
+        }
+      } catch (err) {
+        onCloudWriteError(err);
+      }
+    }
+  }
+
+  function onCloudWriteError(err) {
+    console.error(err);
+    toast("Couldn't sync that change to the cloud — saved locally.");
+  }
+
+  // ---------- CRUD ----------
+
+  function upsertEntry(entry) {
+    var idx = state.entries.findIndex(function (e) { return e.id === entry.id; });
+    if (idx === -1) state.entries.push(entry); else state.entries[idx] = entry;
+    persistAfterChange(entry, 'upsert');
+  }
+
+  function deleteEntry(id) {
+    state.entries = state.entries.filter(function (e) { return e.id !== id; });
+    persistAfterChange({ id: id }, 'delete');
+    render();
+    toast('Deleted.');
+  }
+
+  function toggleAccepted(id) {
+    if (activeEditor) { toast('Finish editing first.'); return; }
+    var entry = state.entries.filter(function (e) { return e.id === id; })[0];
+    if (!entry) return;
+    entry.accepted = !entry.accepted;
+    persistAfterChange(entry, 'upsert');
+    render();
+    toast(entry.accepted ? 'Marked accepted.' : 'Marked not accepted.');
+  }
+
+  // ---------- filtering ----------
+
+  function matchesFilters(entry) {
+    var q = state.filters.search.trim().toLowerCase();
+    if (q) {
+      var hay = [entry.company, entry.profession, entry.name].join(' ').toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    var pf = state.filters.profession;
+    if (pf.type === 'preset') {
+      if (entry.professionPreset !== pf.key) return false;
+    } else if (pf.type === 'existing-custom') {
+      if (entry.professionPreset || entry.profession.trim() !== pf.value) return false;
+    } else if (pf.type === 'custom-typed') {
+      if (entry.professionPreset) return false;
+      var t = (state.filters.professionCustomText || '').trim().toLowerCase();
+      if (t && entry.profession.toLowerCase().indexOf(t) === -1) return false;
+    }
+    var status = state.filters.status;
+    if (status === 'accepted' && !entry.accepted) return false;
+    if (status === 'not-accepted' && entry.accepted) return false;
+    return true;
+  }
+
+  function filteredSortedEntries() {
+    return state.entries.filter(matchesFilters).sort(sortEntries);
+  }
+
+  function requestRender() {
+    if (activeEditor) return;
+    render();
+  }
+
+  // ---------- summary ----------
+
+  function summaryText() {
+    var total = state.entries.length;
+    if (total === 0) return "You haven't messaged anyone yet.";
+    var companies = {};
+    var companyCount = 0;
+    var accepted = 0;
+    for (var i = 0; i < state.entries.length; i++) {
+      var e = state.entries[i];
+      var c = (e.company || '').trim().toLowerCase();
+      if (c && !companies[c]) { companies[c] = true; companyCount++; }
+      if (e.accepted) accepted++;
+    }
+    var peopleWord = total === 1 ? 'person' : 'people';
+    var msg = "You've messaged " + total + ' ' + peopleWord;
+    if (companyCount > 0) {
+      var companyWord = companyCount === 1 ? 'company' : 'companies';
+      msg += ' across ' + companyCount + ' ' + companyWord;
+    }
+    msg += '. ' + accepted + ' accepted.';
+    return msg;
+  }
+
+  // ---------- rendering ----------
+
+  function render() {
+    document.getElementById('summaryLine').textContent = summaryText();
+    renderProfessionFilterOptions();
+    renderLedger();
+  }
+
+  function renderProfessionFilterOptions() {
+    var select = document.getElementById('professionFilter');
+    var f = state.filters.profession;
+    select.innerHTML = '';
+
+    var allOpt = document.createElement('option');
+    allOpt.textContent = 'All professions';
+    allOpt.dataset.type = 'all';
+    select.appendChild(allOpt);
+
+    PROFESSION_PRESETS.forEach(function (p) {
+      var opt = document.createElement('option');
+      opt.textContent = p.label;
+      opt.dataset.type = 'preset';
+      opt.dataset.key = p.key;
+      select.appendChild(opt);
+    });
+
+    var seen = {};
+    var customValues = [];
+    state.entries.forEach(function (e) {
+      var val = e.profession.trim();
+      if (!e.professionPreset && val && !seen[val]) { seen[val] = true; customValues.push(val); }
+    });
+    customValues.sort(function (a, b) { return a.localeCompare(b); });
+    customValues.forEach(function (val) {
+      var opt = document.createElement('option');
+      opt.textContent = val;
+      opt.dataset.type = 'existing-custom';
+      opt.dataset.value = val;
+      select.appendChild(opt);
+    });
+
+    var customTypedOpt = document.createElement('option');
+    customTypedOpt.textContent = 'Custom — type your own';
+    customTypedOpt.dataset.type = 'custom-typed';
+    select.appendChild(customTypedOpt);
+
+    var options = Array.prototype.slice.call(select.options);
+    var matchIndex = 0;
+    for (var i = 0; i < options.length; i++) {
+      var o = options[i];
+      if (o.dataset.type !== f.type) continue;
+      if (f.type === 'preset' && o.dataset.key !== f.key) continue;
+      if (f.type === 'existing-custom' && o.dataset.value !== f.value) continue;
+      matchIndex = i;
+      break;
+    }
+    select.selectedIndex = matchIndex;
+    document.getElementById('professionCustomFilterText').hidden = f.type !== 'custom-typed';
+  }
+
+  function renderLedger() {
+    var table = document.getElementById('ledgerTable');
+    var emptyState = document.getElementById('emptyState');
+    var noMatchState = document.getElementById('noMatchState');
+
+    var list = activeEditor ? state.entries.slice().sort(sortEntries) : filteredSortedEntries();
+    var showEditorRowAtEnd = !!(activeEditor && activeEditor.mode === 'add' && activeEditor.afterId === null);
+    var hasVisibleRow = list.length > 0 || showEditorRowAtEnd;
+
+    if (!hasVisibleRow) {
+      table.hidden = true;
+      document.getElementById('ledgerBody').innerHTML = '';
+      if (state.entries.length === 0) { emptyState.hidden = false; noMatchState.hidden = true; }
+      else { emptyState.hidden = true; noMatchState.hidden = false; }
+      return;
+    }
+    emptyState.hidden = true;
+    noMatchState.hidden = true;
+    table.hidden = false;
+    document.getElementById('ledgerBody').innerHTML = renderLedgerRowsHtml(list);
+    if (activeEditor) attachEditorBehavior();
+  }
+
+  function renderLedgerRowsHtml(list) {
+    var html = '';
+    list.forEach(function (entry) {
+      if (activeEditor && activeEditor.mode === 'edit' && activeEditor.entryId === entry.id) {
+        html += renderEditorRow();
+      } else {
+        html += renderRow(entry);
+      }
+      if (activeEditor && activeEditor.mode === 'add' && activeEditor.afterId === entry.id) {
+        html += renderEditorRow();
+      }
+    });
+    if (activeEditor && activeEditor.mode === 'add' && activeEditor.afterId === null) {
+      html += renderEditorRow();
+    }
+    return html;
+  }
+
+  function linkOrPlaceholder(text, url, placeholder) {
+    if (!text) return '<span class="muted">' + escapeHtml(placeholder) + '</span>';
+    var safeUrl = sanitizeUrl(url);
+    if (safeUrl) {
+      return '<a href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(text) + '</a>';
+    }
+    return escapeHtml(text);
+  }
+
+  function renderRow(entry) {
+    var companyCell = linkOrPlaceholder(entry.company, entry.companyUrl, 'No company');
+    var nameCell = linkOrPlaceholder(entry.name, entry.nameUrl, 'No name');
+    var professionCell;
+    if (entry.profession) {
+      var isCustom = !entry.professionPreset;
+      var styleAttr = isCustom ? '' : ' style="--hue:' + hueForPreset(entry.professionPreset) + '"';
+      professionCell = '<span class="chip' + (isCustom ? ' chip-custom' : '') + '"' + styleAttr + '>' + escapeHtml(entry.profession) + '</span>';
+    } else {
+      professionCell = '<span class="muted">No profession</span>';
+    }
+    var statusLabel = entry.accepted ? 'Accepted' : 'Not accepted';
+    var who = entry.name || entry.company || 'entry';
+    return '' +
+      '<tr class="row" data-id="' + entry.id + '">' +
+        '<td class="cell cell-company"><span class="cell-label">Company</span>' + companyCell + '</td>' +
+        '<td class="cell cell-profession"><span class="cell-label">Profession</span>' + professionCell + '</td>' +
+        '<td class="cell cell-name"><span class="cell-label">Name</span>' + nameCell + '</td>' +
+        '<td class="cell cell-status"><span class="cell-label">Status</span>' +
+          '<button type="button" class="status-pill ' + (entry.accepted ? 'is-accepted' : 'is-not-accepted') + '" data-action="toggle-accepted" data-id="' + entry.id + '">' +
+            '<span class="dot"></span>' + statusLabel +
+          '</button>' +
+        '</td>' +
+        '<td class="cell cell-actions"><span class="cell-label">Actions</span>' +
+          '<button type="button" class="icon-btn" data-action="edit" data-id="' + entry.id + '" aria-label="Edit ' + escapeHtml(who) + '">' + ICON_PENCIL + '</button>' +
+          '<button type="button" class="icon-btn" data-action="add-after" data-id="' + entry.id + '" aria-label="Add a new person below this row">' + ICON_PLUS + '</button>' +
+        '</td>' +
+      '</tr>';
+  }
+
+  function renderEditorRow() {
+    var isEdit = activeEditor.mode === 'edit';
+    var entry = isEdit ? state.entries.filter(function (e) { return e.id === activeEditor.entryId; })[0] : null;
+    var v = {
+      company: (entry && entry.company) || '',
+      companyUrl: (entry && entry.companyUrl) || '',
+      name: (entry && entry.name) || '',
+      nameUrl: (entry && entry.nameUrl) || '',
+      accepted: !!(entry && entry.accepted),
+      professionPreset: (entry && entry.professionPreset) || '',
+      profession: (entry && entry.profession) || ''
+    };
+    var isCustomProfession = isEdit && !v.professionPreset && !!v.profession;
+    var presetOptions = PROFESSION_PRESETS.map(function (p) {
+      return '<option value="' + p.key + '"' + (v.professionPreset === p.key ? ' selected' : '') + '>' + escapeHtml(p.label) + '</option>';
+    }).join('');
+
+    return '' +
+      '<tr class="editor-row">' +
+        '<td colspan="5">' +
+          '<form class="editor-form" novalidate>' +
+            '<div class="editor-grid">' +
+              '<label class="field"><span>Company</span>' +
+                '<input type="text" name="company" value="' + escapeHtml(v.company) + '" placeholder="e.g. Acme Tools"></label>' +
+              '<label class="field"><span>Company LinkedIn URL</span>' +
+                '<input type="text" name="companyUrl" value="' + escapeHtml(v.companyUrl) + '" placeholder="linkedin.com/company/…"></label>' +
+              '<label class="field"><span>Profession</span>' +
+                '<select name="professionPreset">' +
+                  '<option value=""' + (!v.professionPreset && !isCustomProfession ? ' selected' : '') + '>Choose a profession…</option>' +
+                  presetOptions +
+                  '<option value="__custom__"' + (isCustomProfession ? ' selected' : '') + '>Custom — type your own</option>' +
+                '</select></label>' +
+              '<label class="field profession-custom-wrap"' + (isCustomProfession ? '' : ' hidden') + '><span>Custom profession</span>' +
+                '<input type="text" name="professionCustom" value="' + escapeHtml(isCustomProfession ? v.profession : '') + '" placeholder="Type a profession…"></label>' +
+              '<label class="field"><span>Name</span>' +
+                '<input type="text" name="name" value="' + escapeHtml(v.name) + '" placeholder="e.g. Jordan Lee"></label>' +
+              '<label class="field"><span>Person\'s LinkedIn URL</span>' +
+                '<input type="text" name="nameUrl" value="' + escapeHtml(v.nameUrl) + '" placeholder="linkedin.com/in/…"></label>' +
+              '<label class="field field-checkbox">' +
+                '<input type="checkbox" name="accepted"' + (v.accepted ? ' checked' : '') + '><span>They accepted my request</span></label>' +
+            '</div>' +
+            '<div class="editor-actions">' +
+              (isEdit ? '<button type="button" class="btn btn-danger-ghost" data-action="delete">Delete</button>' : '<span></span>') +
+              '<div class="editor-actions-right">' +
+                '<button type="button" class="btn btn-ghost" data-action="cancel">Cancel</button>' +
+                '<button type="submit" class="btn btn-primary">Save</button>' +
+              '</div>' +
+            '</div>' +
+          '</form>' +
+        '</td>' +
+      '</tr>';
+  }
+
+  // ---------- editor behavior ----------
+
+  function openAddEditor(afterId) {
+    if (activeEditor) { toast('Finish editing first.'); return; }
+    activeEditor = { mode: 'add', afterId: afterId === undefined ? null : afterId, companyAutofilled: false, nameAutofilled: false, deleteArmed: false };
+    render();
+    focusFirstEditorField();
+  }
+
+  function openEditEditor(id) {
+    if (activeEditor) { toast('Finish editing first.'); return; }
+    if (!state.entries.some(function (e) { return e.id === id; })) return;
+    activeEditor = { mode: 'edit', entryId: id, companyAutofilled: false, nameAutofilled: false, deleteArmed: false };
+    render();
+    focusFirstEditorField();
+  }
+
+  function closeEditor() {
+    activeEditor = null;
+    render();
+  }
+
+  function focusFirstEditorField() {
+    var field = document.querySelector('.editor-form input[name="company"]');
+    if (field) field.focus();
+  }
+
+  function attachEditorBehavior() {
+    var form = document.querySelector('.editor-form');
+    if (!form || !activeEditor) return;
+
+    form.elements.company.addEventListener('input', function () { activeEditor.companyAutofilled = false; });
+    form.elements.companyUrl.addEventListener('input', function (e) {
+      if (!form.elements.company.value.trim() || activeEditor.companyAutofilled) {
+        var guess = extractSlugName(e.target.value, 'company');
+        if (guess) { form.elements.company.value = guess; activeEditor.companyAutofilled = true; }
+      }
+    });
+    form.elements.name.addEventListener('input', function () { activeEditor.nameAutofilled = false; });
+    form.elements.nameUrl.addEventListener('input', function (e) {
+      if (!form.elements.name.value.trim() || activeEditor.nameAutofilled) {
+        var guess = extractSlugName(e.target.value, 'in');
+        if (guess) { form.elements.name.value = guess; activeEditor.nameAutofilled = true; }
+      }
+    });
+
+    var professionSelect = form.elements.professionPreset;
+    var customWrap = form.querySelector('.profession-custom-wrap');
+    professionSelect.addEventListener('change', function () {
+      var isCustom = professionSelect.value === '__custom__';
+      customWrap.hidden = !isCustom;
+      if (isCustom) form.elements.professionCustom.focus();
+    });
+
+    form.querySelector('[data-action="cancel"]').addEventListener('click', closeEditor);
+    form.addEventListener('submit', function (e) { e.preventDefault(); saveEditor(form); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeEditor(); });
+
+    var deleteBtn = form.querySelector('[data-action="delete"]');
+    if (deleteBtn) {
+      deleteBtn.addEventListener('click', function () {
+        if (!activeEditor.deleteArmed) {
+          activeEditor.deleteArmed = true;
+          deleteBtn.textContent = 'Confirm delete?';
+          deleteBtn.classList.add('armed');
+          activeEditor.deleteTimer = setTimeout(function () {
+            if (activeEditor) {
+              activeEditor.deleteArmed = false;
+              deleteBtn.textContent = 'Delete';
+              deleteBtn.classList.remove('armed');
+            }
+          }, 4000);
+        } else {
+          clearTimeout(activeEditor.deleteTimer);
+          var id = activeEditor.entryId;
+          activeEditor = null;
+          deleteEntry(id);
+        }
+      });
+    }
+  }
+
+  function saveEditor(form) {
+    var company = form.elements.company.value.trim();
+    var name = form.elements.name.value.trim();
+    if (!company && !name) { toast('Add at least a company or a name.'); return; }
+
+    var profession = '', professionPreset = null;
+    var selVal = form.elements.professionPreset.value;
+    if (selVal === '__custom__') {
+      profession = form.elements.professionCustom.value.trim();
+      if (!profession) { toast('Type a profession, or pick one from the list.'); return; }
+    } else if (selVal !== '') {
+      var preset = PROFESSION_PRESETS.filter(function (p) { return p.key === selVal; })[0];
+      if (preset) { profession = preset.label; professionPreset = preset.key; }
+    }
+
+    var wasEdit = activeEditor.mode === 'edit';
+    var existing = wasEdit ? state.entries.filter(function (e) { return e.id === activeEditor.entryId; })[0] : null;
+    var entry = {
+      id: wasEdit ? activeEditor.entryId : makeId(),
+      company: company,
+      companyUrl: sanitizeUrl(form.elements.companyUrl.value),
+      profession: profession,
+      professionPreset: professionPreset,
+      name: name,
+      nameUrl: sanitizeUrl(form.elements.nameUrl.value),
+      accepted: !!form.elements.accepted.checked,
+      created: existing ? existing.created : Date.now()
+    };
+    upsertEntry(entry);
+    activeEditor = null;
+    render();
+    toast(wasEdit ? 'Person updated.' : 'Person added.');
+  }
+
+  // ---------- toasts ----------
+
+  function toast(message) {
+    var container = document.getElementById('toastContainer');
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = message;
+    container.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('show'); });
+    setTimeout(function () {
+      el.classList.remove('show');
+      setTimeout(function () { el.remove(); }, 300);
+    }, 3000);
+  }
+
+  // ---------- backup / restore ----------
+
+  function downloadBackup() {
+    var payload = { app: 'who-i-messaged', exportedAt: new Date().toISOString(), entries: state.entries };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = 'who-i-messaged-backup-' + dateStr + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    toast('Backup downloaded.');
+  }
+
+  function restoreBackupFile(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(reader.result);
+        var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+        if (!list) throw new Error('bad shape');
+        var incoming = list.map(normalizeEntry).filter(Boolean);
+        var added = 0, updated = 0;
+        incoming.forEach(function (entry) {
+          var idx = state.entries.findIndex(function (e) { return e.id === entry.id; });
+          if (idx === -1) { state.entries.push(entry); added++; }
+          else { state.entries[idx] = entry; updated++; }
+          if (cloud.collection) cloud.collection.doc(entry.id).set(entry).catch(onCloudWriteError);
+        });
+        saveLocalEntries(state.entries);
+        render();
+        toast('Restored: ' + added + ' added, ' + updated + ' updated.');
+      } catch (err) {
+        console.error(err);
+        toast("That file doesn't look like a valid backup.");
+      }
+    };
+    reader.onerror = function () { toast('Could not read that file.'); };
+    reader.readAsText(file);
+  }
+
+  // ---------- cloud sync ----------
+
+  function loadCloudConfig() {
+    try {
+      var raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (err) { return null; }
+  }
+  function saveCloudConfig(cfg) { localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cfg)); }
+  function clearCloudConfig() { localStorage.removeItem(CLOUD_CONFIG_KEY); }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing) { resolve(); return; }
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('Failed to load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensureFirebaseLoaded() {
+    if (window.firebase && window.firebase.firestore) return Promise.resolve();
+    return loadScript('https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js')
+      .then(function () { return loadScript('https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js'); });
+  }
+
+  function setStatusNote(text) {
+    var el = document.getElementById('statusNote');
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+
+  function updateCloudPanelUI(connected) {
+    document.getElementById('cloudConnectBtn').hidden = connected;
+    document.getElementById('cloudDisconnectBtn').hidden = !connected;
+    document.getElementById('cloudConnectionState').textContent = connected ? 'Connected — this list syncs live across your devices.' : '';
+  }
+
+  function connectCloud(config, opts) {
+    opts = opts || {};
+    setStatusNote('Connecting to the cloud…');
+    ensureFirebaseLoaded().then(function () {
+      var appName = 'who-i-messaged';
+      var app = window.firebase.apps.filter(function (a) { return a.name === appName; })[0];
+      if (!app) app = window.firebase.initializeApp(config, appName);
+      var db = app.firestore();
+      var collection = db.collection('who_i_messaged_entries');
+      if (cloud.unsubscribe) cloud.unsubscribe();
+      cloud.app = app; cloud.db = db; cloud.collection = collection;
+      cloud.unsubscribe = collection.onSnapshot(handleCloudSnapshot, handleCloudSnapshotError);
+      saveCloudConfig(config);
+      updateCloudPanelUI(true);
+    }).catch(function (err) {
+      console.error(err);
+      cloud.collection = null;
+      setStatusNote("Couldn't connect to the cloud — check your config. Working from local storage.");
+      if (!opts.silent) toast("Couldn't connect. Check your Firebase config.");
+      updateCloudPanelUI(false);
+    });
+  }
+
+  function handleCloudSnapshot(snapshot) {
+    var entries = [];
+    snapshot.forEach(function (doc) {
+      var data = doc.data();
+      data.id = doc.id;
+      var normalized = normalizeEntry(data);
+      if (normalized) entries.push(normalized);
+    });
+    state.entries = entries;
+    saveLocalEntries(entries);
+    setStatusNote('Cloud sync active — changes sync automatically.');
+    requestRender();
+  }
+
+  function handleCloudSnapshotError(err) {
+    console.error(err);
+    setStatusNote('Cloud sync error — working from local storage.');
+  }
+
+  function disconnectCloud() {
+    if (cloud.unsubscribe) cloud.unsubscribe();
+    cloud.app = null; cloud.db = null; cloud.collection = null; cloud.unsubscribe = null;
+    clearCloudConfig();
+    setStatusNote('Disconnected — using local storage.');
+    updateCloudPanelUI(false);
+    toast('Disconnected. Back to local storage only.');
+  }
+
+  // ---------- wiring ----------
+
+  function wireStaticControls() {
+    document.getElementById('addBtn').addEventListener('click', function () { openAddEditor(null); });
+    document.getElementById('emptyStateAddBtn').addEventListener('click', function () { openAddEditor(null); });
+
+    document.getElementById('searchInput').addEventListener('input', function (e) {
+      state.filters.search = e.target.value;
+      requestRender();
+    });
+
+    document.getElementById('professionFilter').addEventListener('change', function (e) {
+      var opt = e.target.selectedOptions[0];
+      var type = opt.dataset.type;
+      if (type === 'preset') state.filters.profession = { type: type, key: opt.dataset.key };
+      else if (type === 'existing-custom') state.filters.profession = { type: type, value: opt.dataset.value };
+      else if (type === 'custom-typed') state.filters.profession = { type: type };
+      else state.filters.profession = { type: 'all' };
+      document.getElementById('professionCustomFilterText').hidden = type !== 'custom-typed';
+      requestRender();
+    });
+
+    document.getElementById('professionCustomFilterText').addEventListener('input', function (e) {
+      state.filters.professionCustomText = e.target.value;
+      requestRender();
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        state.filters.status = btn.dataset.status;
+        Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function (b) {
+          var active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        requestRender();
+      });
+    });
+
+    document.getElementById('ledgerTable').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-action]') : null;
+      if (!btn) return;
+      var action = btn.dataset.action;
+      var id = btn.dataset.id;
+      if (action === 'toggle-accepted') toggleAccepted(id);
+      else if (action === 'edit') openEditEditor(id);
+      else if (action === 'add-after') openAddEditor(id);
+    });
+
+    document.getElementById('downloadBackupBtn').addEventListener('click', downloadBackup);
+    document.getElementById('restoreBackupBtn').addEventListener('click', function () {
+      document.getElementById('restoreFileInput').click();
+    });
+    document.getElementById('restoreFileInput').addEventListener('change', function (e) {
+      var file = e.target.files[0];
+      if (file) restoreBackupFile(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('cloudSyncToggleBtn').addEventListener('click', function () {
+      var panel = document.getElementById('cloudPanel');
+      panel.hidden = !panel.hidden;
+    });
+    document.getElementById('cloudConnectBtn').addEventListener('click', function () {
+      var raw = document.getElementById('cloudConfigInput').value.trim();
+      if (!raw) { toast('Paste your Firebase config first.'); return; }
+      var config;
+      try { config = JSON.parse(raw); } catch (err) { toast("That doesn't look like valid JSON."); return; }
+      if (!config || typeof config !== 'object' || !config.projectId || !config.apiKey) {
+        toast('That config is missing required fields (apiKey, projectId).');
+        return;
+      }
+      connectCloud(config);
+    });
+    document.getElementById('cloudDisconnectBtn').addEventListener('click', disconnectCloud);
+  }
+
+  function init() {
+    state.entries = loadLocalEntries();
+    wireStaticControls();
+    render();
+    var savedCloudConfig = loadCloudConfig();
+    if (savedCloudConfig) {
+      var cfgInput = document.getElementById('cloudConfigInput');
+      cfgInput.value = JSON.stringify(savedCloudConfig, null, 2);
+      connectCloud(savedCloudConfig, { silent: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
