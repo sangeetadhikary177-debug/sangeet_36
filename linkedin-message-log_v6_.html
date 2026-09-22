@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who I've messaged</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232E6E5B'/%3E%3Ccircle%20cx='27'%20cy='27'%20r='13'%20fill='none'%20stroke='white'%20stroke-width='6'/%3E%3Cline%20x1='36'%20y1='36'%20x2='50'%20y2='50'%20stroke='white'%20stroke-width='6'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:    #EEF2EE;
+    --surface:  #FFFFFF;
+    --ink:      #16241F;
+    --ink-soft: #5B6C64;
+    --line:     #D4DDD6;
+    --line-soft:#E4EAE5;
+    --accent:   #2E6E5B;
+    --accent-2: #1F5245;
+    --on-accent:#FFFFFF;
+    --danger:   #9C3B2E;
+    --focus:    #2E6E5B;
+    --chip-bg:  hsl(var(--h, 158) 34% 91%);
+    --chip-fg:  hsl(var(--h, 158) 44% 24%);
+    --shadow:   0 1px 0 rgba(22,36,31,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:    #0F1512;
+      --surface:  #161F1B;
+      --ink:      #E7EEE9;
+      --ink-soft: #93A69C;
+      --line:     #26332D;
+      --line-soft:#1D2723;
+      --accent:   #5FB395;
+      --accent-2: #86CCAF;
+      --on-accent:#0F1512;
+      --danger:   #E38A79;
+      --focus:    #74C3A6;
+      --chip-bg:  hsl(var(--h, 158) 26% 17%);
+      --chip-fg:  hsl(var(--h, 158) 48% 74%);
+      --shadow:   none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:    #0F1512;
+    --surface:  #161F1B;
+    --ink:      #E7EEE9;
+    --ink-soft: #93A69C;
+    --line:     #26332D;
+    --line-soft:#1D2723;
+    --accent:   #5FB395;
+    --accent-2: #86CCAF;
+    --on-accent:#0F1512;
+    --danger:   #E38A79;
+    --focus:    #74C3A6;
+    --chip-bg:  hsl(var(--h, 158) 26% 17%);
+    --chip-fg:  hsl(var(--h, 158) 48% 74%);
+    --shadow:   none;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 40px 20px 96px; }
+
+  .masthead {
+    display: flex; align-items: flex-start; gap: 18px;
+    padding-bottom: 22px; margin-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead-text { flex: 1 1 auto; min-width: 0; }
+  h1 {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(34px, 6vw, 50px);
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    margin: 0 0 6px;
+  }
+  .tally { margin: 0; color: var(--ink-soft); max-width: 54ch; font-variant-numeric: tabular-nums; }
+  .note { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); max-width: 60ch; }
+
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; padding: 0;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .icon-btn:hover { color: var(--accent-2); border-color: var(--accent); }
+  .icon-btn svg { width: 15px; height: 15px; }
+  .add-big {
+    flex: 0 0 auto;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--accent); color: var(--on-accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .add-big svg { width: 20px; height: 20px; }
+  .add-big:hover { background: var(--accent-2); border-color: var(--accent-2); }
+  .btn {
+    font: inherit; font-weight: 500;
+    padding: 8px 15px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+  .btn-danger { color: var(--danger); background: transparent; }
+  .btn-danger:hover { border-color: var(--danger); }
+  .btn-small { padding: 6px 12px; font-size: 13px; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+  }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  input[type="search"], input[type="text"], input[type="url"], select, textarea {
+    font: inherit; color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 9px 11px; min-width: 0;
+  }
+  input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: .85; }
+  #search { flex: 1 1 240px; }
+  #roleFilter { flex: 0 1 260px; max-width: 100%; }
+  #filterCustom { flex: 1 1 220px; }
+
+  .seg {
+    display: inline-flex; flex: 0 0 auto;
+    border: 1px solid var(--line); border-radius: 8px;
+    overflow: hidden; background: var(--surface);
+  }
+  .seg-btn {
+    font: inherit; font-size: 13px; font-weight: 500;
+    padding: 9px 14px; border: none; border-right: 1px solid var(--line);
+    background: transparent; color: var(--ink-soft); cursor: pointer;
+  }
+  .seg-btn:last-child { border-right: none; }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.active { background: var(--accent); color: var(--on-accent); }
+  .seg-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+  .ledger {
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .grid { display: grid; grid-template-columns: 1.05fr 1.05fr .9fr 124px 84px; gap: 14px; align-items: center; }
+  .head { padding: 11px 16px; border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: 13px; font-weight: 500; }
+  .head span:last-child { text-align: right; }
+  .row { padding: 13px 16px; border-bottom: 1px solid var(--line-soft); }
+  .row:last-of-type { border-bottom: none; }
+  .row .company { font-weight: 600; overflow-wrap: anywhere; }
+  .row .person { overflow-wrap: anywhere; }
+  .row .acts { display: flex; gap: 6px; justify-content: flex-end; }
+  .row a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .row a:hover { color: var(--accent-2); border-bottom-color: var(--accent); }
+  .chip {
+    display: inline-block; max-width: 100%;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--chip-bg); color: var(--chip-fg);
+    font-size: 13px; font-weight: 500; line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .chip.custom { background: var(--line-soft); color: var(--ink-soft); }
+  .muted { color: var(--ink-soft); }
+
+  .status {
+    font: inherit; font-size: 13px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px 4px 9px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+    cursor: pointer; line-height: 1.35;
+  }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; flex: 0 0 auto; }
+  .status.yes { border-color: var(--accent); color: var(--accent-2); }
+  .status.yes .dot { background: var(--accent); border-color: var(--accent); }
+  .status:hover { border-color: var(--accent); }
+
+  .icon-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .sel-check { width: 21px; height: 21px; accent-color: var(--accent); cursor: pointer; }
+  .row.selected { background: var(--line-soft); }
+
+  .bulk-select { position: relative; flex: 0 0 auto; }
+  .bulk-dd {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 6;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.14); padding: 6px; min-width: 250px;
+  }
+  .bulk-item {
+    display: block; width: 100%; text-align: left;
+    font: inherit; font-size: 13.5px; color: var(--ink);
+    background: transparent; border: none; border-radius: 6px;
+    padding: 9px 10px; cursor: pointer;
+  }
+  .bulk-item:hover { background: var(--line-soft); }
+  .bulk-item .t { display: block; font-weight: 500; }
+  .bulk-item .s { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
+  .bulk-item.danger .t { color: var(--danger); }
+  .bulk-item:disabled { opacity: .5; cursor: default; pointer-events: none; }
+
+  .select-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--line-soft);
+  }
+  .select-bar .count { font-weight: 500; font-size: 13.5px; }
+  .select-bar .spacer { flex: 1 1 auto; }
+
+  .empty { padding: 44px 20px; text-align: center; color: var(--ink-soft); }
+  .empty p { margin: 0 0 14px; }
+
+  .add-row {
+    width: 100%; text-align: left;
+    font: inherit; font-weight: 500; color: var(--accent-2);
+    background: transparent; border: none; border-top: 1px solid var(--line);
+    padding: 13px 16px; cursor: pointer;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .add-row svg { width: 15px; height: 15px; }
+  .add-row:hover { background: var(--line-soft); }
+
+  .editor { padding: 16px; background: var(--line-soft); border-bottom: 1px solid var(--line); }
+  .editor .fields { display: grid; grid-template-columns: 1.05fr 1.05fr .95fr; gap: 10px; }
+  .editor input, .editor select { width: 100%; }
+  .f-company   { grid-area: 1 / 1; }
+  .f-companyUrl{ grid-area: 2 / 1; }
+  .f-role      { grid-area: 1 / 2; }
+  .f-customRole{ grid-area: 2 / 2; }
+  .f-name      { grid-area: 1 / 3; }
+  .f-nameUrl   { grid-area: 2 / 3; }
+  .f-accept    { grid-column: 1 / -1; }
+  .check {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 14px; cursor: pointer; padding: 2px 0;
+  }
+  .check input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+  .editor .bar { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  .editor .bar .spacer { flex: 1 1 auto; }
+  .err { color: var(--danger); font-size: 13px; margin: 8px 0 0; }
+
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
+
+  .panel {
+    margin-top: 16px; padding: 18px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .panel h2 {
+    font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+    font-size: 26px; margin: 0 0 6px; line-height: 1.15;
+  }
+  .panel p { margin: 0 0 10px; color: var(--ink-soft); max-width: 68ch; }
+  .panel ol { margin: 0 0 12px; padding-left: 20px; color: var(--ink-soft); max-width: 68ch; }
+  .panel li { margin-bottom: 6px; }
+  .panel pre {
+    margin: 0 0 12px; padding: 11px 13px; overflow-x: auto;
+    background: var(--line-soft); border-radius: 8px;
+    font-size: 12.5px; line-height: 1.45; color: var(--ink);
+  }
+  .panel textarea { width: 100%; min-height: 128px; resize: vertical; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .panel .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .panel .bar .spacer { flex: 1 1 auto; }
+
+  .xray { margin-top: 0; margin-bottom: 22px; }
+  .xray-select { position: relative; }
+  .xray-bar {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; text-align: left;
+    font: inherit; font-size: 14px; font-weight: 500; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 11px 13px; cursor: pointer;
+  }
+  .xray-bar:hover { border-color: var(--accent); }
+  .xray-bar span { overflow-wrap: anywhere; }
+  .xray-bar svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--ink-soft); transition: transform .15s ease; }
+  .xray-bar[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  .xray-dd {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.14); padding: 6px; max-height: 260px; overflow-y: auto;
+  }
+  .xray-dd-item { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 6px; cursor: pointer; font-size: 13.5px; }
+  .xray-dd-item span { flex: 1 1 auto; overflow-wrap: anywhere; }
+  .xray-dd-item:hover { background: var(--line-soft); }
+  .xray-dd-item.active { background: var(--chip-bg); color: var(--chip-fg); }
+  .xray-dd-remove {
+    flex: 0 0 auto; border: none; background: transparent; color: var(--ink-soft);
+    font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 4px;
+  }
+  .xray-dd-remove:hover { color: var(--danger); background: var(--line-soft); }
+  .xray-dd-add { display: flex; gap: 6px; padding: 7px 6px 4px; border-top: 1px solid var(--line-soft); margin-top: 4px; }
+  .xray-dd-add input { flex: 1 1 auto; font-size: 13px; }
+  .xray-dd-empty { padding: 10px 9px; color: var(--ink-soft); font-size: 13px; }
+
+  .xray-fields { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px; margin: 14px 0; }
+  .xray-fields input { flex: 1 1 180px; max-width: 280px; text-align: center; }
+
+  .xray-result {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 15px; border-radius: 8px;
+    background: var(--accent); color: var(--on-accent);
+    cursor: pointer; font-weight: 500; font-size: 14px;
+  }
+  .xray-result span { overflow-wrap: anywhere; }
+  .xray-result svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  .xray-result:hover { background: var(--accent-2); }
+  .xray-result.disabled { opacity: .55; cursor: default; pointer-events: none; }
+
+  .xray-history { margin-top: 10px; position: relative; }
+  .xray-history-btn {
+    font: inherit; font-size: 13px; color: var(--ink-soft);
+    background: transparent; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px;
+  }
+  .xray-history-btn:hover { color: var(--accent-2); }
+  .xray-history-btn svg { width: 12px; height: 12px; transition: transform .15s ease; }
+  .xray-history-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .xray-hist-item { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+  .xray-hist-item:hover { background: var(--line-soft); }
+  .xray-hist-item span { flex: 1 1 auto; overflow-wrap: anywhere; }
+  .xray-hist-clear {
+    width: 100%; text-align: center; padding: 8px; font-size: 12.5px; color: var(--ink-soft);
+    background: transparent; border: none; border-top: 1px solid var(--line-soft); margin-top: 4px; cursor: pointer;
+  }
+  .xray-hist-clear:hover { color: var(--danger); }
+
+  /* role picker: a saved list of roles you can pick, add, rename or delete */
+  .xray-role { flex: 1 1 180px; max-width: 280px; display: flex; flex-direction: column; gap: 8px; }
+  .xray-role-anchor { position: relative; }
+  .xray-role-btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font: inherit; text-align: left; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 9px 11px; cursor: pointer;
+  }
+  .xray-role-btn:hover { border-color: var(--accent); }
+  /* .sp balances the chevron so the label sits dead centre, like the fields beside it */
+  .xray-role-btn .sp { flex: 0 0 auto; width: 15px; }
+  .xray-role-btn .lab { flex: 1 1 auto; text-align: center; overflow-wrap: anywhere; }
+  .xray-role-btn.placeholder .lab { color: var(--ink-soft); opacity: .85; }
+  .xray-role-btn svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--ink-soft); transition: transform .15s ease; }
+  .xray-role-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .xray-role-dd {
+    position: absolute; left: 0; top: calc(100% + 6px); z-index: 6;
+    width: 100%; min-width: 230px; max-width: 320px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.14); padding: 6px; max-height: 300px; overflow-y: auto;
+  }
+  .xray-role input { max-width: none; flex: 1 1 auto; }
+  .xray-role-dd input { text-align: left; }
+
+  .xray-dd-item.with-menu { padding-right: 4px; }
+  .xray-dd-item.plain { color: var(--ink-soft); }
+  .xray-dd-item.plain.active { color: var(--chip-fg); }
+  .xray-kebab {
+    flex: 0 0 auto; display: inline-flex; align-items: center;
+    border: none; background: transparent; color: var(--ink-soft);
+    padding: 4px 5px; border-radius: 6px; cursor: pointer;
+  }
+  .xray-kebab:hover, .xray-kebab.open { background: var(--line-soft); color: var(--ink); }
+  .xray-kebab svg { width: 15px; height: 15px; }
+  .xray-menu {
+    display: flex; gap: 4px; width: max-content; max-width: 100%;
+    margin: 2px 4px 6px auto; padding: 5px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 6px 16px rgba(0,0,0,.12);
+  }
+  .xray-menu button {
+    font: inherit; font-size: 13px; font-weight: 500;
+    padding: 5px 12px; border-radius: 6px;
+    border: none; background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .xray-menu button:hover { background: var(--line-soft); }
+  .xray-menu button.danger { color: var(--danger); }
+  .xray-inline-edit { display: flex; gap: 6px; padding: 4px 4px 8px; }
+  .xray-inline-edit input { flex: 1 1 auto; min-width: 0; font-size: 13px; }
+
+  .modal {
+    position: fixed; inset: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(12, 20, 17, .5);
+  }
+  .modal[hidden] { display: none; }
+  .modal-card {
+    width: 100%; max-width: 390px; padding: 20px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 18px 44px rgba(0,0,0,.3);
+  }
+  .modal-card h3 {
+    font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+    font-size: 23px; line-height: 1.2; margin: 0 0 8px;
+  }
+  .modal-card p { margin: 0; color: var(--ink-soft); font-size: 14px; overflow-wrap: anywhere; }
+  .modal-bar { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+  .modal-bar .btn-danger { border-color: var(--danger); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    background: var(--ink); color: var(--paper);
+    padding: 9px 16px; border-radius: 999px; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: opacity .18s ease;
+  }
+  #toast.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 26px 14px 80px; }
+    .head { display: none; }
+    .grid.row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "company acts" "role role" "person person" "status status";
+      gap: 7px 10px;
+    }
+    .row .company { grid-area: company; }
+    .row .role    { grid-area: role; }
+    .row .person  { grid-area: person; color: var(--ink-soft); }
+    .row .state   { grid-area: status; }
+    .row .acts    { grid-area: acts; align-self: start; }
+    .editor .fields { grid-template-columns: 1fr; }
+    .editor .fields > * { grid-area: auto !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <div class="masthead-text">
+      <h1>Who I've messaged</h1>
+      <p class="tally" id="tally">Loading…</p>
+      <p class="note" id="note" hidden></p>
+    </div>
+    <button class="add-big" id="addTop" type="button" title="Add someone" aria-label="Add a new person">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </header>
+
+  <section class="panel xray" aria-label="LinkedIn X-Ray search">
+    <h2>LinkedIn X-Ray Search</h2>
+    <p>Find LinkedIn profiles straight from Google, without logging into LinkedIn. Pick a pattern, fill in what you know, and open the results.</p>
+
+    <div class="xray-select">
+      <button type="button" class="xray-bar" id="xrayMethodBtn" aria-haspopup="true" aria-expanded="false">
+        <span id="xrayMethodText"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="xray-dd" id="xrayMethodDd" hidden>
+        <div id="xrayMethodList"></div>
+        <div class="xray-dd-add">
+          <input type="text" id="xrayNewMethod" placeholder='New pattern, e.g. site:linkedin.com/in &quot;Name&quot; &quot;Location&quot;' aria-label="New search pattern">
+          <button type="button" class="btn btn-small btn-primary" id="xrayAddMethod">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="xray-fields" id="xrayFields"></div>
+
+    <div class="xray-result" id="xrayResult" role="button" tabindex="0">
+      <span id="xrayResultText"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </div>
+
+    <div class="xray-history">
+      <button type="button" class="xray-history-btn" id="xrayHistoryBtn" aria-expanded="false">
+        Recent searches
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="xray-dd" id="xrayHistoryDd" hidden></div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="Search by name, company or profession" aria-label="Search">
+    <select id="roleFilter" aria-label="Filter by profession"></select>
+    <input type="text" id="filterCustom" placeholder="Type any profession to filter by" aria-label="Custom profession filter" hidden>
+    <div class="seg" id="acceptFilter" role="group" aria-label="Filter by request status">
+      <button type="button" class="seg-btn active" data-filter="all">All</button>
+      <button type="button" class="seg-btn" data-filter="yes">Accepted</button>
+      <button type="button" class="seg-btn" data-filter="no">Not accepted</button>
+    </div>
+    <div class="bulk-select" id="bulkSelect">
+      <button type="button" class="icon-btn" id="bulkBtn" title="Delete multiple" aria-haspopup="true" aria-expanded="false" aria-label="Delete multiple entries">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13M10 11v6M14 11v6"/></svg>
+      </button>
+      <div class="bulk-dd" id="bulkDd" hidden></div>
+    </div>
+  </div>
+
+  <section class="ledger" aria-label="Message list">
+    <div class="grid head" aria-hidden="true">
+      <span>Company</span><span>Work profession</span><span>Name</span><span>Request</span><span>Edit</span>
+    </div>
+    <div class="select-bar" id="selectBar" hidden>
+      <span class="count" id="selectCount"></span>
+      <button type="button" class="btn btn-small" id="selectAllBtn">Select all</button>
+      <button type="button" class="btn btn-small" id="selectClearBtn">Clear</button>
+      <span class="spacer"></span>
+      <span id="selectDeleteSlot"></span>
+      <button type="button" class="btn btn-small" id="selectDoneBtn">Done</button>
+    </div>
+    <div id="rows"></div>
+    <button class="add-row" id="addBottom" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Add a new person
+    </button>
+  </section>
+
+  <div class="toolbar">
+    <button class="btn btn-small" id="cloudBtn" type="button">Cloud sync</button>
+    <button class="btn btn-small" id="exportBtn" type="button">Download backup</button>
+    <button class="btn btn-small" id="importBtn" type="button">Restore backup</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+
+  <section class="panel" id="cloudPanel" hidden aria-label="Cloud sync setup">
+    <h2>Use the same list on every device</h2>
+    <p>By default this list is saved inside this browser only. Connect a free Firebase (Firestore) database and the list lives online instead, so your phone, laptop and any other device all show the same data.</p>
+    <ol>
+      <li>Create a free project at console.firebase.google.com</li>
+      <li>Open Build &rsaquo; Firestore Database &rsaquo; Create database &rsaquo; start in test mode.</li>
+      <li>In the Rules tab, paste the rules below and press Publish.</li>
+      <li>Open Project settings &rsaquo; Your apps &rsaquo; Web (&lt;/&gt;) and register a web app.</li>
+      <li>Copy the <code>firebaseConfig</code> object it shows you and paste it in the box below.</li>
+    </ol>
+<pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tracker/data { allow read, write: if true; }
+  }
+}</pre>
+    <p>These rules let anyone who has your config edit the data, which is fine for a personal list — just keep sensitive information out of it.</p>
+    <textarea id="cloudCfg" placeholder='{ "apiKey": "AIza…", "authDomain": "your-project.firebaseapp.com", "projectId": "your-project", "storageBucket": "your-project.appspot.com", "messagingSenderId": "…", "appId": "…" }' aria-label="Firebase config"></textarea>
+    <p class="note">Pasting it here connects this device only, and it stays saved even after you upload a new version of the file. To connect every device automatically, paste the same config into the <code>FIREBASE_CONFIG</code> line near the top of this file's script instead.</p>
+    <div class="bar">
+      <button class="btn btn-danger" id="cloudClear" type="button">Disconnect</button>
+      <span class="spacer"></span>
+      <button class="btn" id="cloudClose" type="button">Close</button>
+      <button class="btn btn-primary" id="cloudSave" type="button">Connect</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmBody"></p>
+    <div class="modal-bar">
+      <button type="button" class="btn" id="confirmCancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===========================================================
+   Who I've messaged — LinkedIn outreach tracker
+   ===========================================================
+   This file is completely standalone. Double-click it to open it
+   locally, or upload it to GitHub Pages to publish it online.
+   No build step and no backend.
+
+   WHERE YOUR ENTRIES LIVE
+   They are not stored inside this file. They are stored by the
+   browser, under the address the page is opened from. So when you
+   upload a NEW version of this file to the same GitHub Pages URL,
+   your list is still there — nothing has to be typed in again.
+   Two rules keep that true:
+     1. Keep the same repository, folder and file name.
+     2. Never change STORAGE_KEY below.
+   Use "Download backup" before a big change, and "Restore backup"
+   if you ever need to put the entries back.
+
+   SAME LIST ON EVERY DEVICE
+   Fill in FIREBASE_CONFIG below (free Firebase Firestore project)
+   and every device that opens this page shares one list. The setup
+   steps are in the "Cloud sync" panel inside the page, and you can
+   also paste the config there instead of editing this file.
+=========================================================== */
+const FIREBASE_CONFIG = null;
+/* Example — put your own values here:
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSy...",
+  authDomain: "your-project.firebaseapp.com",
+  projectId: "your-project",
+  storageBucket: "your-project.appspot.com",
+  messagingSenderId: "...",
+  appId: "..."
+};
+*/
+
+(function () {
+  "use strict";
+
+  var PRESETS = [
+    { label: "Sales Manager / CRM Administrator",        h: 158 },
+    { label: "Inventory / Catalog Manager (E-commerce)", h: 28  },
+    { label: "Marketing Manager / Marketing Ops",        h: 292 },
+    { label: "Ops Manager",                              h: 208 },
+    { label: "Finance Manager / Accountant",             h: 42  },
+    { label: "Support Manager",                          h: 340 },
+    { label: "HR Manager / Recruitment Coordinator",     h: 186 }
+  ];
+  var CUSTOM = "__custom__";
+  var STORAGE_KEY = "linkedin-tracker-v1";   // never change this
+  var CONFIG_KEY  = "linkedin-tracker-cloud-config";
+  var FIRESTORE_CDN = "https://www.gstatic.com/firebasejs/10.13.0/";
+
+  var items = [];
+  var editing = null;          // { id: <itemId>|null, after: <itemId>|null }
+  var cloud = null;            // { docRef, setDoc } once Firebase is ready
+  var writeChain = Promise.resolve();
+  var pendingRemote = null;
+  var localDirty = false;
+  var firstSnap = true;
+
+  var rowsEl    = document.getElementById("rows");
+  var tallyEl   = document.getElementById("tally");
+  var noteEl    = document.getElementById("note");
+  var searchEl  = document.getElementById("search");
+  var filterEl  = document.getElementById("roleFilter");
+  var filterCustomEl = document.getElementById("filterCustom");
+  var acceptFilterEl = document.getElementById("acceptFilter");
+  var acceptBtns = Array.prototype.slice.call(acceptFilterEl.querySelectorAll(".seg-btn"));
+  var acceptFilter = "all";    // "all" | "yes" | "no"
+  var toastEl   = document.getElementById("toast");
+  var panelEl   = document.getElementById("cloudPanel");
+  var cfgEl     = document.getElementById("cloudCfg");
+  var fileEl    = document.getElementById("importFile");
+  var addTopEl    = document.getElementById("addTop");
+  var addBottomEl = document.getElementById("addBottom");
+  var bulkBtnEl   = document.getElementById("bulkBtn");
+  var bulkDdEl    = document.getElementById("bulkDd");
+  var selectBarEl = document.getElementById("selectBar");
+  var selectCountEl = document.getElementById("selectCount");
+  var selectDeleteSlotEl = document.getElementById("selectDeleteSlot");
+
+  var selectMode = false;      // true while picking entries to delete together
+  var selectedIds = {};        // id -> true, while selectMode is on
+
+  /* ---------- small helpers ---------- */
+  function uid() { return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function str(v) { return typeof v === "string" ? v.trim() : ""; }
+  function presetFor(role) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].label === role) return PRESETS[i];
+    return null;
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toastEl.classList.remove("on"); }, 1800);
+  }
+  function setNote(text) {
+    if (!text) { noteEl.hidden = true; noteEl.textContent = ""; return; }
+    noteEl.hidden = false; noteEl.textContent = text;
+  }
+  function icon(kind) {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("d", kind === "pencil"
+      ? "M4 20h4.2L19.1 9.1a2.2 2.2 0 0 0-3.2-3.2L5 16.8V20z"
+      : "M12 5v14M5 12h14");
+    svg.appendChild(p);
+    return svg;
+  }
+
+  /* ---------- confirmation pop-up ---------- */
+  var confirmEl       = document.getElementById("confirmModal");
+  var confirmTitleEl  = document.getElementById("confirmTitle");
+  var confirmBodyEl   = document.getElementById("confirmBody");
+  var confirmOkEl     = document.getElementById("confirmOk");
+  var confirmCancelEl = document.getElementById("confirmCancel");
+  var confirmAction   = null;   // what to run when "Delete" is tapped
+  var confirmReturnTo = null;   // element that had focus before the pop-up opened
+
+  function closeConfirm() {
+    confirmEl.hidden = true;
+    confirmAction = null;
+    var back = confirmReturnTo;
+    confirmReturnTo = null;
+    if (back && document.contains(back) && back.offsetParent !== null) back.focus();
+  }
+  // confirmDialog({ title, body, confirmLabel, onConfirm })
+  function confirmDialog(opts) {
+    confirmAction = opts.onConfirm || null;
+    confirmReturnTo = document.activeElement;
+    confirmTitleEl.textContent = opts.title || "Are you sure?";
+    confirmBodyEl.textContent = opts.body || "";
+    confirmBodyEl.hidden = !opts.body;
+    confirmOkEl.textContent = opts.confirmLabel || "Delete";
+    confirmEl.hidden = false;
+    confirmOkEl.focus();
+  }
+  confirmOkEl.addEventListener("click", function () {
+    var run = confirmAction;
+    closeConfirm();
+    if (run) run();
+  });
+  confirmCancelEl.addEventListener("click", closeConfirm);
+  confirmEl.addEventListener("click", function (e) { if (e.target === confirmEl) closeConfirm(); });
+  // capture phase, so Escape closes the pop-up without also leaving select mode
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !confirmEl.hidden) { e.stopPropagation(); closeConfirm(); }
+  }, true);
+
+  /* ---------- select mode (pick several, delete together) ---------- */
+  function selectedCount() { return Object.keys(selectedIds).length; }
+  function enterSelectMode() {
+    selectMode = true;
+    selectedIds = {};
+    editing = null;
+    render();
+  }
+  function exitSelectMode() {
+    selectMode = false;
+    selectedIds = {};
+    render();
+  }
+  function toggleSelected(id) {
+    if (selectedIds[id]) delete selectedIds[id]; else selectedIds[id] = true;
+    render();
+  }
+  function selectAllVisible() {
+    visibleItems().forEach(function (it) { selectedIds[it.id] = true; });
+    render();
+  }
+  function clearSelection() {
+    selectedIds = {};
+    render();
+  }
+  // A small button that needs a second tap within a few seconds to confirm.
+  function armedDangerButton(label, confirmLabel, onConfirm) {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "btn btn-danger btn-small";
+    btn.textContent = label;
+    var armed = false, timer = null;
+    btn.addEventListener("click", function () {
+      if (!armed) {
+        armed = true; btn.textContent = confirmLabel;
+        timer = setTimeout(function () { armed = false; btn.textContent = label; }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      onConfirm();
+    });
+    return btn;
+  }
+  function renderSelectBar() {
+    selectBarEl.hidden = !selectMode;
+    if (!selectMode) return;
+    var n = selectedCount();
+    selectCountEl.textContent = n ? (n + " selected") : "Tap entries to select them";
+    selectDeleteSlotEl.textContent = "";
+    if (n) {
+      var delBtn = armedDangerButton(
+        "Delete selected (" + n + ")",
+        "Tap again to delete " + n,
+        function () {
+          var count = selectedCount();
+          items = items.filter(function (x) { return !selectedIds[x.id]; });
+          selectedIds = {};
+          persist(); buildFilter();
+          toast(count + (count === 1 ? " entry deleted" : " entries deleted"));
+          render();
+        }
+      );
+      selectDeleteSlotEl.appendChild(delBtn);
+    }
+  }
+
+  /* ---------- bulk-delete dropdown (dustbin button) ---------- */
+  function bulkOption(title, sub, danger) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "bulk-item" + (danger ? " danger" : "");
+    var t = document.createElement("span"); t.className = "t"; t.textContent = title;
+    b.appendChild(t);
+    if (sub) {
+      var s = document.createElement("span"); s.className = "s"; s.textContent = sub;
+      b.appendChild(s);
+    }
+    return b;
+  }
+  function wireArmedOption(btn, normalLabel, confirmLabel, onConfirm) {
+    var armed = false, timer = null;
+    var tEl = btn.querySelector(".t");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!armed) {
+        armed = true; tEl.textContent = confirmLabel;
+        timer = setTimeout(function () { armed = false; tEl.textContent = normalLabel; }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      onConfirm();
+    });
+  }
+  function openBulkDd() {
+    bulkDdEl.textContent = "";
+    var acceptedCount = items.filter(function (x) { return x.accepted; }).length;
+    var notAcceptedCount = items.length - acceptedCount;
+
+    var opt1 = bulkOption("Select entries to delete", "Tap the ones you want, then delete together");
+    opt1.addEventListener("click", function () { closeBulkDd(); enterSelectMode(); });
+    bulkDdEl.appendChild(opt1);
+
+    var opt2 = bulkOption("Delete all accepted",
+      acceptedCount ? (acceptedCount + (acceptedCount === 1 ? " entry" : " entries")) : "None yet", true);
+    if (!acceptedCount) opt2.disabled = true;
+    wireArmedOption(opt2, "Delete all accepted", "Tap again to delete " + acceptedCount, function () {
+      items = items.filter(function (x) { return !x.accepted; });
+      persist(); buildFilter(); closeBulkDd(); render();
+      toast(acceptedCount + (acceptedCount === 1 ? " entry deleted" : " entries deleted"));
+    });
+    bulkDdEl.appendChild(opt2);
+
+    var opt3 = bulkOption("Delete all not accepted",
+      notAcceptedCount ? (notAcceptedCount + (notAcceptedCount === 1 ? " entry" : " entries")) : "None", true);
+    if (!notAcceptedCount) opt3.disabled = true;
+    wireArmedOption(opt3, "Delete all not accepted", "Tap again to delete " + notAcceptedCount, function () {
+      items = items.filter(function (x) { return x.accepted; });
+      persist(); buildFilter(); closeBulkDd(); render();
+      toast(notAcceptedCount + (notAcceptedCount === 1 ? " entry deleted" : " entries deleted"));
+    });
+    bulkDdEl.appendChild(opt3);
+
+    bulkDdEl.hidden = false;
+    bulkBtnEl.setAttribute("aria-expanded", "true");
+  }
+  function closeBulkDd() {
+    bulkDdEl.hidden = true;
+    bulkBtnEl.setAttribute("aria-expanded", "false");
+  }
+
+  /* ---------- LinkedIn links ---------- */
+  function tidyUrl(raw) {
+    var s = str(raw);
+    if (!s) return "";
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = "https://" + s.replace(/^\/+/, "");
+    return s;
+  }
+  function safeUrl(raw) {
+    var s = tidyUrl(raw);
+    if (!s) return "";
+    try {
+      var u = new URL(s);
+      if (u.protocol === "http:" || u.protocol === "https:") return u.href;
+    } catch (e) {}
+    return "";
+  }
+  function titleFromSlug(slug, dropTrailingId) {
+    var text = slug;
+    try { text = decodeURIComponent(slug); } catch (e) {}
+    var words = text.replace(/[-_+.]+/g, " ").replace(/\s+/g, " ").trim().split(" ");
+    if (dropTrailingId) {
+      while (words.length > 1) {
+        var last = words[words.length - 1];
+        if (/\d/.test(last) && last.length <= 12) words.pop(); else break;
+      }
+    }
+    return words.map(function (w) {
+      return w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+    }).join(" ").trim();
+  }
+  // Pulls a readable name out of a LinkedIn URL.
+  // kind "company": linkedin.com/company/acme-tools  -> "Acme Tools"
+  // kind "person" : linkedin.com/in/riya-sharma-4b21 -> "Riya Sharma"
+  function nameFromLinkedIn(raw, kind) {
+    var s = safeUrl(raw);
+    if (!s) return "";
+    var u;
+    try { u = new URL(s); } catch (e) { return ""; }
+    if (!/(^|\.)linkedin\.com$/i.test(u.hostname)) return "";
+    var parts = u.pathname.split("/").filter(Boolean);
+    var keys = kind === "company" ? ["company", "school", "showcase"] : ["in", "pub"];
+    for (var i = 0; i < parts.length; i++) {
+      if (keys.indexOf(parts[i].toLowerCase()) > -1 && parts[i + 1]) {
+        return titleFromSlug(parts[i + 1], kind !== "company");
+      }
+    }
+    return "";
+  }
+  function linkNode(text, url, cls) {
+    var el;
+    if (url) {
+      el = document.createElement("a");
+      el.href = url;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+      el.title = "Open on LinkedIn";
+    } else {
+      el = document.createElement("span");
+    }
+    el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  }
+
+  /* ---------- storage ---------- */
+  function normalize(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (x) { return x && typeof x === "object"; }).map(function (x) {
+      return {
+        id: str(x.id) || uid(),
+        company: str(x.company),
+        companyUrl: safeUrl(x.companyUrl),
+        role: str(x.role),
+        name: str(x.name),
+        nameUrl: safeUrl(x.nameUrl),
+        accepted: x.accepted === true,
+        created: typeof x.created === "number" ? x.created : Date.now()
+      };
+    });
+  }
+  function loadLocal() {
+    try { return normalize(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")); }
+    catch (e) { return []; }
+  }
+  function saveLocal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+  }
+  function persist() {
+    localDirty = true;
+    saveLocal();
+    if (!cloud) return;
+    var snapshot = items.slice();
+    writeChain = writeChain
+      .then(function () { return cloud.setDoc(cloud.docRef, { items: snapshot }); })
+      .catch(function () { setNote("Cloud save failed. Your data is safe in this browser."); });
+  }
+
+  /* ---------- filtering ---------- */
+  function visibleItems() {
+    var q = searchEl.value.trim().toLowerCase();
+    var role = filterEl.value;
+    var typed = filterCustomEl.value.trim().toLowerCase();
+    return items.filter(function (it) {
+      if (acceptFilter === "yes" && !it.accepted) return false;
+      if (acceptFilter === "no" && it.accepted) return false;
+      if (role === CUSTOM) {
+        if (typed && (it.role || "").toLowerCase().indexOf(typed) === -1) return false;
+      } else if (role && it.role !== role) {
+        return false;
+      }
+      if (!q) return true;
+      return ((it.company || "") + " " + (it.role || "") + " " + (it.name || "")).toLowerCase().indexOf(q) > -1;
+    });
+  }
+  function buildFilter() {
+    var current = filterEl.value;
+    filterEl.textContent = "";
+    var all = document.createElement("option");
+    all.value = ""; all.textContent = "All professions";
+    filterEl.appendChild(all);
+    var seen = {}, order = [];
+    PRESETS.forEach(function (p) { seen[p.label] = 1; order.push(p.label); });
+    items.forEach(function (it) { if (it.role && !seen[it.role]) { seen[it.role] = 1; order.push(it.role); } });
+    order.forEach(function (label) {
+      var o = document.createElement("option");
+      o.value = label; o.textContent = label;
+      filterEl.appendChild(o);
+    });
+    var custom = document.createElement("option");
+    custom.value = CUSTOM; custom.textContent = "Custom — type your own";
+    filterEl.appendChild(custom);
+    filterEl.value = (current === CUSTOM || (current && seen[current])) ? current : "";
+    filterCustomEl.hidden = filterEl.value !== CUSTOM;
+  }
+
+  /* ---------- rows ---------- */
+  function rowNode(it) {
+    var row = document.createElement("div");
+    row.className = "grid row";
+
+    var company = document.createElement("div");
+    company.className = "company";
+    if (it.company) {
+      company.appendChild(linkNode(it.company, it.companyUrl));
+    } else if (it.companyUrl) {
+      company.appendChild(linkNode("Company page", it.companyUrl));
+    } else {
+      company.textContent = "No company";
+      company.classList.add("muted");
+    }
+
+    var roleCell = document.createElement("div");
+    roleCell.className = "role";
+    if (it.role) {
+      var chip = document.createElement("span");
+      var preset = presetFor(it.role);
+      chip.className = preset ? "chip" : "chip custom";
+      if (preset) chip.style.setProperty("--h", String(preset.h));
+      chip.textContent = it.role;
+      roleCell.appendChild(chip);
+    } else {
+      roleCell.textContent = "No profession";
+      roleCell.classList.add("muted");
+    }
+
+    var person = document.createElement("div");
+    person.className = "person";
+    if (it.name) {
+      person.appendChild(linkNode(it.name, it.nameUrl));
+    } else if (it.nameUrl) {
+      person.appendChild(linkNode("Profile", it.nameUrl));
+    } else {
+      person.textContent = "No name";
+      person.classList.add("muted");
+    }
+
+    var state = document.createElement("div");
+    state.className = "state";
+    var badge = document.createElement("button");
+    badge.type = "button";
+    badge.className = it.accepted ? "status yes" : "status";
+    var dot = document.createElement("span");
+    dot.className = "dot";
+    badge.appendChild(dot);
+    badge.appendChild(document.createTextNode(it.accepted ? "Accepted" : "Not accepted"));
+    badge.title = "Tap to change whether they accepted your request";
+    badge.addEventListener("click", function () {
+      it.accepted = !it.accepted;
+      persist(); render();
+      toast(it.accepted ? "Marked as accepted" : "Marked as not accepted");
+    });
+    state.appendChild(badge);
+
+    var acts = document.createElement("div");
+    acts.className = "acts";
+
+    if (selectMode) {
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.className = "sel-check";
+      cb.checked = !!selectedIds[it.id];
+      cb.setAttribute("aria-label", "Select " + (it.name || it.company || "entry"));
+      cb.addEventListener("change", function () { toggleSelected(it.id); });
+      acts.appendChild(cb);
+      if (selectedIds[it.id]) row.classList.add("selected");
+    } else {
+      var edit = document.createElement("button");
+      edit.type = "button"; edit.className = "icon-btn";
+      edit.title = "Edit";
+      edit.setAttribute("aria-label", "Edit " + (it.name || it.company || "entry"));
+      edit.appendChild(icon("pencil"));
+      edit.addEventListener("click", function () { editing = { id: it.id, after: null }; render(); });
+
+      var plus = document.createElement("button");
+      plus.type = "button"; plus.className = "icon-btn";
+      plus.title = "Add below this one";
+      plus.setAttribute("aria-label", "Add a new person below this one");
+      plus.appendChild(icon("plus"));
+      plus.addEventListener("click", function () { editing = { id: null, after: it.id }; render(); });
+
+      acts.appendChild(edit);
+      acts.appendChild(plus);
+    }
+
+    row.appendChild(company);
+    row.appendChild(roleCell);
+    row.appendChild(person);
+    row.appendChild(state);
+    row.appendChild(acts);
+    return row;
+  }
+
+  /* ---------- editor ---------- */
+  function field(cls, placeholder, label, type) {
+    var el = document.createElement("input");
+    el.type = type || "text";
+    el.className = cls;
+    el.placeholder = placeholder;
+    el.setAttribute("aria-label", label);
+    el.autocomplete = "off";
+    if (type === "url") { el.spellcheck = false; el.setAttribute("inputmode", "url"); }
+    return el;
+  }
+  function wireAutofill(urlInput, nameInput, kind) {
+    var lastAuto = "";
+    function apply() {
+      var guess = nameFromLinkedIn(urlInput.value, kind);
+      if (!guess) return;
+      var current = nameInput.value.trim();
+      if (current === "" || current === lastAuto) {
+        nameInput.value = guess;
+        lastAuto = guess;
+      }
+    }
+    urlInput.addEventListener("input", apply);
+    urlInput.addEventListener("change", apply);
+    urlInput.addEventListener("blur", apply);
+    urlInput.addEventListener("paste", function () { setTimeout(apply, 0); });
+  }
+
+  function editorNode(existing) {
+    var box = document.createElement("div");
+    box.className = "editor";
+
+    var fields = document.createElement("div");
+    fields.className = "fields";
+
+    var company    = field("f-company", "Company", "Company");
+    var companyUrl = field("f-companyUrl", "Company LinkedIn URL — paste to fill the name", "Company LinkedIn URL", "url");
+    var name       = field("f-name", "Name", "Name");
+    var nameUrl    = field("f-nameUrl", "Their LinkedIn profile URL — paste to fill the name", "Person's LinkedIn URL", "url");
+    var custom     = field("f-customRole", "Type the profession yourself", "Custom work profession");
+    custom.hidden = true;
+
+    var select = document.createElement("select");
+    select.className = "f-role";
+    select.setAttribute("aria-label", "Work profession");
+    var blank = document.createElement("option");
+    blank.value = ""; blank.textContent = "Choose a work profession";
+    select.appendChild(blank);
+    PRESETS.forEach(function (p) {
+      var o = document.createElement("option");
+      o.value = p.label; o.textContent = p.label;
+      select.appendChild(o);
+    });
+    var customOpt = document.createElement("option");
+    customOpt.value = CUSTOM; customOpt.textContent = "Custom — type your own";
+    select.appendChild(customOpt);
+
+    var acceptWrap = document.createElement("label");
+    acceptWrap.className = "check f-accept";
+    var accept = document.createElement("input");
+    accept.type = "checkbox";
+    acceptWrap.appendChild(accept);
+    acceptWrap.appendChild(document.createTextNode("They accepted my request"));
+
+    if (existing) {
+      company.value = existing.company || "";
+      companyUrl.value = existing.companyUrl || "";
+      name.value = existing.name || "";
+      nameUrl.value = existing.nameUrl || "";
+      accept.checked = existing.accepted === true;
+      if (existing.role) {
+        if (presetFor(existing.role)) {
+          select.value = existing.role;
+        } else {
+          select.value = CUSTOM;
+          custom.hidden = false;
+          custom.value = existing.role;
+        }
+      }
+    }
+    select.addEventListener("change", function () {
+      custom.hidden = select.value !== CUSTOM;
+      if (!custom.hidden) custom.focus();
+    });
+    wireAutofill(companyUrl, company, "company");
+    wireAutofill(nameUrl, name, "person");
+
+    fields.appendChild(company);
+    fields.appendChild(companyUrl);
+    fields.appendChild(select);
+    fields.appendChild(custom);
+    fields.appendChild(name);
+    fields.appendChild(nameUrl);
+    fields.appendChild(acceptWrap);
+
+    var err = document.createElement("p");
+    err.className = "err"; err.hidden = true;
+
+    var bar = document.createElement("div");
+    bar.className = "bar";
+
+    if (existing) {
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "btn btn-danger"; del.textContent = "Delete";
+      var armed = false, armTimer = null;
+      del.addEventListener("click", function () {
+        if (!armed) {
+          armed = true; del.textContent = "Tap again to delete";
+          armTimer = setTimeout(function () { armed = false; del.textContent = "Delete"; }, 4000);
+          return;
+        }
+        clearTimeout(armTimer);
+        items = items.filter(function (x) { return x.id !== existing.id; });
+        editing = null;
+        persist(); buildFilter(); render(); toast("Deleted");
+      });
+      bar.appendChild(del);
+    }
+
+    var spacer = document.createElement("span");
+    spacer.className = "spacer";
+    bar.appendChild(spacer);
+
+    var cancel = document.createElement("button");
+    cancel.type = "button"; cancel.className = "btn"; cancel.textContent = "Cancel";
+    cancel.addEventListener("click", function () { editing = null; render(); });
+
+    var save = document.createElement("button");
+    save.type = "button"; save.className = "btn btn-primary"; save.textContent = "Save";
+
+    function commit() {
+      var role = select.value === CUSTOM ? custom.value.trim() : select.value;
+      var c = company.value.trim(), n = name.value.trim();
+      var cUrl = safeUrl(companyUrl.value), nUrl = safeUrl(nameUrl.value);
+      if (!c && !n) {
+        err.hidden = false; err.textContent = "Enter at least a company or a name.";
+        company.focus(); return;
+      }
+      if (select.value === CUSTOM && !role) {
+        err.hidden = false; err.textContent = "Type the custom profession first.";
+        custom.focus(); return;
+      }
+      if (companyUrl.value.trim() && !cUrl) {
+        err.hidden = false; err.textContent = "That company link doesn't look like a web address.";
+        companyUrl.focus(); return;
+      }
+      if (nameUrl.value.trim() && !nUrl) {
+        err.hidden = false; err.textContent = "That profile link doesn't look like a web address.";
+        nameUrl.focus(); return;
+      }
+      var wasEdit = !!existing;
+      if (existing) {
+        existing.company = c;
+        existing.companyUrl = cUrl;
+        existing.role = role;
+        existing.name = n;
+        existing.nameUrl = nUrl;
+        existing.accepted = accept.checked;
+      } else {
+        var fresh = {
+          id: uid(), company: c, companyUrl: cUrl, role: role,
+          name: n, nameUrl: nUrl, accepted: accept.checked, created: Date.now()
+        };
+        var at = items.length;
+        if (editing && editing.after) {
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].id === editing.after) { at = i + 1; break; }
+          }
+        }
+        items.splice(at, 0, fresh);
+      }
+      editing = null;
+      persist(); buildFilter(); render();
+      toast(wasEdit ? "Updated" : "Added");
+    }
+    save.addEventListener("click", commit);
+
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox") {
+        e.preventDefault(); commit();
+      }
+      if (e.key === "Escape") { editing = null; render(); }
+    });
+
+    bar.appendChild(cancel);
+    bar.appendChild(save);
+
+    box.appendChild(fields);
+    box.appendChild(err);
+    box.appendChild(bar);
+    box._focusFirst = function () { company.focus(); };
+    return box;
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    if (!editing && pendingRemote) {
+      items = pendingRemote; pendingRemote = null;
+      saveLocal(); buildFilter();
+    }
+
+    addTopEl.hidden = selectMode;
+    addBottomEl.hidden = selectMode;
+    bulkBtnEl.classList.toggle("active", selectMode);
+    renderSelectBar();
+
+    rowsEl.textContent = "";
+    var list = visibleItems();
+    var placed = false, focusTarget = null;
+
+    list.forEach(function (it) {
+      if (editing && editing.id === it.id) {
+        var ed = editorNode(it);
+        rowsEl.appendChild(ed);
+        placed = true; focusTarget = ed;
+      } else {
+        rowsEl.appendChild(rowNode(it));
+      }
+      if (editing && !editing.id && editing.after === it.id) {
+        var ed2 = editorNode(null);
+        rowsEl.appendChild(ed2);
+        placed = true; focusTarget = ed2;
+      }
+    });
+
+    if (editing && !placed) {
+      var target = null;
+      if (editing.id) {
+        for (var i = 0; i < items.length; i++) if (items[i].id === editing.id) { target = items[i]; break; }
+      }
+      var ed3 = editorNode(target);
+      rowsEl.appendChild(ed3);
+      focusTarget = ed3;
+    }
+
+    if (!items.length && !editing) {
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      var p = document.createElement("p");
+      p.textContent = "Nothing here yet. Add the people you message on LinkedIn.";
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn-primary"; b.textContent = "Add the first person";
+      b.addEventListener("click", startNew);
+      empty.appendChild(p); empty.appendChild(b);
+      rowsEl.appendChild(empty);
+    } else if (items.length && !list.length && !editing) {
+      var none = document.createElement("div");
+      none.className = "empty";
+      none.textContent = "No entries match this search.";
+      rowsEl.appendChild(none);
+    }
+
+    updateTally(list.length);
+    if (focusTarget && focusTarget._focusFirst) focusTarget._focusFirst();
+  }
+
+  function updateTally(shown) {
+    var total = items.length;
+    if (!total) { tallyEl.textContent = "You haven't messaged anyone yet."; return; }
+    var comps = {}, accepted = 0;
+    items.forEach(function (it) {
+      if (it.company) comps[it.company.trim().toLowerCase()] = 1;
+      if (it.accepted) accepted++;
+    });
+    var c = Object.keys(comps).length;
+    var line = "You've messaged " + total + (total === 1 ? " person" : " people");
+    if (c) line += " across " + c + (c === 1 ? " company" : " companies");
+    line += ". " + accepted + " accepted.";
+    if (shown !== total) line += " The filter is showing " + shown + ".";
+    tallyEl.textContent = line;
+  }
+
+  function startNew() {
+    editing = { id: null, after: items.length ? items[items.length - 1].id : null };
+    render();
+  }
+
+  /* ---------- backup ---------- */
+  function exportBackup() {
+    var stamp = new Date().toISOString().slice(0, 10);
+    var blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "messaged-backup-" + stamp + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast("Backup downloaded");
+  }
+  function importBackup(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var incoming;
+      try { incoming = normalize(JSON.parse(String(reader.result))); }
+      catch (e) { toast("That file isn't a valid backup"); return; }
+      if (!incoming.length) { toast("That backup is empty"); return; }
+      var byId = {};
+      items.forEach(function (it) { byId[it.id] = it; });
+      var added = 0, updated = 0;
+      incoming.forEach(function (it) {
+        if (byId[it.id]) {
+          var t = byId[it.id];
+          t.company = it.company; t.companyUrl = it.companyUrl; t.role = it.role;
+          t.name = it.name; t.nameUrl = it.nameUrl; t.accepted = it.accepted;
+          updated++;
+        } else {
+          items.push(it); added++;
+        }
+      });
+      persist(); buildFilter(); render();
+      toast(added + " added, " + updated + " updated");
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------- cloud config stored in this browser ---------- */
+  function parseConfig(text) {
+    var s = String(text || "");
+    // Locate the { ... } that belongs to firebaseConfig specifically, by
+    // counting braces, so pasting the whole snippet (imports included)
+    // doesn't grab an unrelated "{" from an import statement.
+    var anchor = s.search(/firebaseConfig\s*=/);
+    var start = s.indexOf("{", anchor > -1 ? anchor : 0);
+    if (start === -1) return null;
+    var depth = 0, end = -1;
+    for (var i = start; i < s.length; i++) {
+      if (s[i] === "{") depth++;
+      else if (s[i] === "}") { depth--; if (depth === 0) { end = i; break; } }
+    }
+    if (end === -1) return null;
+    var raw = s.slice(start, end + 1);
+    try { return JSON.parse(raw); } catch (e) {}
+    try {
+      var fixed = raw
+        .replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g, '$1"$2":')
+        .replace(/'/g, '"')
+        .replace(/,(\s*[}\]])/g, "$1");
+      return JSON.parse(fixed);
+    } catch (e) { return null; }
+  }
+  function storedConfig() {
+    try { return JSON.parse(localStorage.getItem(CONFIG_KEY) || "null"); }
+    catch (e) { return null; }
+  }
+  function openPanel() {
+    var saved = storedConfig();
+    cfgEl.value = saved ? JSON.stringify(saved, null, 2) : "";
+    panelEl.hidden = false;
+    panelEl.scrollIntoView({ block: "start" });
+    cfgEl.focus();
+  }
+
+  document.getElementById("addTop").addEventListener("click", startNew);
+  document.getElementById("addBottom").addEventListener("click", startNew);
+  searchEl.addEventListener("input", function () { if (!editing) render(); });
+  filterCustomEl.addEventListener("input", function () { if (!editing) render(); });
+  filterEl.addEventListener("change", function () {
+    filterCustomEl.hidden = filterEl.value !== CUSTOM;
+    if (!filterCustomEl.hidden) filterCustomEl.focus();
+    if (!editing) render();
+  });
+  acceptBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (acceptFilter === btn.getAttribute("data-filter")) return;
+      acceptFilter = btn.getAttribute("data-filter");
+      acceptBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      if (!editing) render();
+    });
+  });
+  document.getElementById("exportBtn").addEventListener("click", exportBackup);
+  document.getElementById("importBtn").addEventListener("click", function () { fileEl.click(); });
+  fileEl.addEventListener("change", function () {
+    if (fileEl.files && fileEl.files[0]) importBackup(fileEl.files[0]);
+    fileEl.value = "";
+  });
+  document.getElementById("cloudBtn").addEventListener("click", function () {
+    if (panelEl.hidden) openPanel(); else panelEl.hidden = true;
+  });
+  document.getElementById("cloudClose").addEventListener("click", function () { panelEl.hidden = true; });
+  document.getElementById("cloudSave").addEventListener("click", function () {
+    var cfg = parseConfig(cfgEl.value);
+    if (!cfg || !cfg.apiKey || !cfg.projectId) {
+      toast("Paste the whole firebaseConfig object");
+      return;
+    }
+    try { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    toast("Connecting…");
+    setTimeout(function () { location.reload(); }, 400);
+  });
+  document.getElementById("cloudClear").addEventListener("click", function () {
+    try { localStorage.removeItem(CONFIG_KEY); } catch (e) {}
+    toast("Disconnected");
+    setTimeout(function () { location.reload(); }, 400);
+  });
+
+  bulkBtnEl.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (bulkDdEl.hidden) openBulkDd(); else closeBulkDd();
+  });
+  document.getElementById("selectAllBtn").addEventListener("click", selectAllVisible);
+  document.getElementById("selectClearBtn").addEventListener("click", clearSelection);
+  document.getElementById("selectDoneBtn").addEventListener("click", exitSelectMode);
+  document.addEventListener("click", function (e) {
+    if (!bulkDdEl.hidden && !bulkBtnEl.contains(e.target) && !bulkDdEl.contains(e.target)) closeBulkDd();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!bulkDdEl.hidden) closeBulkDd();
+    else if (selectMode) exitSelectMode();
+  });
+
+  /* ---------- X-Ray search ---------- */
+  var XRAY_METHODS_KEY  = "xray-methods-v1";
+  var XRAY_SELECTED_KEY = "xray-selected-v1";
+  var XRAY_HISTORY_KEY  = "xray-history-v1";
+  var XRAY_DEFAULT_METHODS = [
+    'site:linkedin.com/in "Name" "Company"',
+    'site:linkedin.com/in "Name" "Role" "Company"'
+  ];
+
+  var xrayMethodBtn    = document.getElementById("xrayMethodBtn");
+  var xrayMethodText   = document.getElementById("xrayMethodText");
+  var xrayMethodDd     = document.getElementById("xrayMethodDd");
+  var xrayMethodList   = document.getElementById("xrayMethodList");
+  var xrayNewMethodEl  = document.getElementById("xrayNewMethod");
+  var xrayAddMethodBtn = document.getElementById("xrayAddMethod");
+  var xrayFieldsEl     = document.getElementById("xrayFields");
+  var xrayResultEl     = document.getElementById("xrayResult");
+  var xrayResultText   = document.getElementById("xrayResultText");
+  var xrayHistoryBtn   = document.getElementById("xrayHistoryBtn");
+  var xrayHistoryDd    = document.getElementById("xrayHistoryDd");
+
+  var XRAY_ROLES_KEY = "xray-roles-v1";
+  var XRAY_DEFAULT_ROLES = [
+    "Sales Manager",
+    "CRM Administrator",
+    "Inventory",
+    "Catalog Manager",
+    "E-commerce",
+    "Marketing Manager",
+    "Marketing Ops",
+    "Ops Manager",
+    "Finance Manager",
+    "Accountant",
+    "Support Manager",
+    "HR Manager",
+    "Recruitment Coordinator"
+  ];
+
+  var xrayMethods  = [];      // saved search patterns, never cleared unless removed
+  var xraySelected = 0;       // index into xrayMethods
+  var xrayValues   = {};      // field label -> typed value
+  var xrayHistory  = [];      // [{ q, url, t }], most recent first
+
+  var xrayMethodMenuAt = -1;  // pattern whose 3-dot menu is open
+  var xrayMethodEditAt = -1;  // pattern being renamed
+
+  var xrayRoles      = [];    // saved roles for the "Role" field
+  var xrayRoleCustom = false; // true while "Custom" is picked
+  var xrayRoleMenuAt = -1;    // role whose 3-dot menu is open
+  var xrayRoleEditAt = -1;    // role being renamed
+  var xrayRolePicker = null;  // { label, btn, btnText, dd, list, customEl } for the field on screen
+
+  function xrayLoadMethods() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(XRAY_METHODS_KEY) || "null"); } catch (e) {}
+    xrayMethods = (Array.isArray(saved) && saved.length) ? saved : XRAY_DEFAULT_METHODS.slice();
+    var idx = 0;
+    try { idx = parseInt(localStorage.getItem(XRAY_SELECTED_KEY), 10); } catch (e) {}
+    xraySelected = (idx >= 0 && idx < xrayMethods.length) ? idx : 0;
+  }
+  function xraySaveMethods()  { try { localStorage.setItem(XRAY_METHODS_KEY, JSON.stringify(xrayMethods)); } catch (e) {} }
+  function xraySaveSelected() { try { localStorage.setItem(XRAY_SELECTED_KEY, String(xraySelected)); } catch (e) {} }
+  function xrayLoadHistory() {
+    try { xrayHistory = JSON.parse(localStorage.getItem(XRAY_HISTORY_KEY) || "[]"); }
+    catch (e) { xrayHistory = []; }
+    if (!Array.isArray(xrayHistory)) xrayHistory = [];
+  }
+  function xraySaveHistory() {
+    try { localStorage.setItem(XRAY_HISTORY_KEY, JSON.stringify(xrayHistory.slice(0, 40))); } catch (e) {}
+  }
+  function xrayLoadRoles() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(XRAY_ROLES_KEY) || "null"); } catch (e) {}
+    // an empty saved list means every role was deleted on purpose, so keep it empty
+    xrayRoles = Array.isArray(saved)
+      ? saved.map(str).filter(function (r) { return r; })
+      : XRAY_DEFAULT_ROLES.slice();
+  }
+  function xraySaveRoles() { try { localStorage.setItem(XRAY_ROLES_KEY, JSON.stringify(xrayRoles)); } catch (e) {} }
+
+  function xrayChevronIcon() {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M6 9l6 6 6-6");
+    svg.appendChild(p);
+    return svg;
+  }
+  // three dots stacked top to bottom
+  function xrayKebabIcon() {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "currentColor");
+    [5, 12, 19].forEach(function (cy) {
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", "12");
+      c.setAttribute("cy", String(cy));
+      c.setAttribute("r", "1.9");
+      svg.appendChild(c);
+    });
+    return svg;
+  }
+  // a 3-dot button that opens the little Edit / Delete menu below its row
+  function xrayKebabButton(name, isOpen, onToggle) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "xray-kebab" + (isOpen ? " open" : "");
+    b.setAttribute("aria-label", "More options for " + name);
+    b.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    b.appendChild(xrayKebabIcon());
+    b.addEventListener("click", function (e) { e.stopPropagation(); onToggle(); });
+    return b;
+  }
+  function xrayActionMenu(onEdit, onDelete) {
+    var menu = document.createElement("div");
+    menu.className = "xray-menu";
+    menu.addEventListener("click", function (e) { e.stopPropagation(); });
+    var edit = document.createElement("button");
+    edit.type = "button";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", onEdit);
+    menu.appendChild(edit);
+    if (onDelete) {
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "danger";
+      del.textContent = "Delete";
+      del.addEventListener("click", onDelete);
+      menu.appendChild(del);
+    }
+    return menu;
+  }
+  // rebuilding a list resets its scroll, so put it back and keep the open menu on screen
+  function xrayKeepInView(box, el) {
+    if (!box || !el) return;
+    var top = el.offsetTop, bottom = top + el.offsetHeight;
+    if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
+    else if (top < box.scrollTop) box.scrollTop = top;
+  }
+  // inline "rename" row; onSave(text) decides for itself whether to accept and close
+  function xrayInlineEdit(value, onSave, onCancel) {
+    var wrap = document.createElement("div");
+    wrap.className = "xray-inline-edit";
+    wrap.addEventListener("click", function (e) { e.stopPropagation(); });
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.value = value;
+    inp.setAttribute("aria-label", "Edit this entry");
+    var save = document.createElement("button");
+    save.type = "button"; save.className = "btn btn-small btn-primary"; save.textContent = "Save";
+    var cancel = document.createElement("button");
+    cancel.type = "button"; cancel.className = "btn btn-small"; cancel.textContent = "Cancel";
+    function commit() { onSave(str(inp.value)); }
+    save.addEventListener("click", commit);
+    cancel.addEventListener("click", onCancel);
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); commit(); }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); onCancel(); }
+    });
+    wrap.appendChild(inp);
+    wrap.appendChild(save);
+    wrap.appendChild(cancel);
+    return wrap;
+  }
+
+  function xrayFieldLabels(template) {
+    var out = [], re = /"([^"]*)"/g, m;
+    while ((m = re.exec(template))) out.push(m[1] || ("Field " + (out.length + 1)));
+    return out;
+  }
+  function xrayCurrentTemplate() { return xrayMethods[xraySelected] || ""; }
+  function xrayBuildQuery() {
+    return xrayCurrentTemplate().replace(/"([^"]*)"/g, function (whole, label) {
+      var val = str(xrayValues[label]);
+      return val ? ('"' + val.replace(/"/g, "") + '"') : "";
+    }).replace(/\s{2,}/g, " ").trim();
+  }
+
+  function xrayRenderMethodButton() {
+    xrayMethodText.textContent = xrayCurrentTemplate() || "Add a search pattern below";
+  }
+
+  // the "Role" field gets the saved-roles dropdown; every other field stays a text box
+  function xrayIsRoleField(label) { return /^(role|job role|job title)$/i.test(str(label)); }
+
+  function xrayRenderFields() {
+    var labels = xrayFieldLabels(xrayCurrentTemplate());
+    xrayFieldsEl.innerHTML = "";
+    xrayRolePicker = null;
+    xrayRoleMenuAt = -1;
+    xrayRoleEditAt = -1;
+    labels.forEach(function (label) {
+      if (xrayIsRoleField(label) && !xrayRolePicker) {
+        xrayFieldsEl.appendChild(xrayBuildRolePicker(label));
+        return;
+      }
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.placeholder = label;
+      inp.setAttribute("aria-label", label);
+      inp.value = xrayValues[label] || "";
+      inp.addEventListener("input", function () {
+        xrayValues[label] = inp.value;
+        xrayRenderResult();
+      });
+      xrayFieldsEl.appendChild(inp);
+    });
+    xrayRenderResult();
+  }
+
+  /* ---------- the role dropdown ---------- */
+  function xrayRoleIndexOf(val) {
+    var v = str(val).toLowerCase();
+    if (!v) return -1;
+    for (var i = 0; i < xrayRoles.length; i++) {
+      if (str(xrayRoles[i]).toLowerCase() === v) return i;
+    }
+    return -1;
+  }
+
+  function xrayBuildRolePicker(label) {
+    var wrap = document.createElement("div");
+    wrap.className = "xray-role";
+
+    var anchor = document.createElement("div");
+    anchor.className = "xray-role-anchor";
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "xray-role-btn";
+    btn.setAttribute("aria-haspopup", "true");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", label);
+    var spacer = document.createElement("span");
+    spacer.className = "sp";
+    var btnText = document.createElement("span");
+    btnText.className = "lab";
+    btn.appendChild(spacer);
+    btn.appendChild(btnText);
+    btn.appendChild(xrayChevronIcon());
+
+    var dd = document.createElement("div");
+    dd.className = "xray-role-dd";
+    dd.hidden = true;
+    var list = document.createElement("div");
+    dd.appendChild(list);
+
+    var addRow = document.createElement("div");
+    addRow.className = "xray-dd-add";
+    var addInput = document.createElement("input");
+    addInput.type = "text";
+    addInput.placeholder = "Add a role";
+    addInput.setAttribute("aria-label", "Add a role");
+    var addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "btn btn-small btn-primary";
+    addBtn.textContent = "Add";
+    addRow.appendChild(addInput);
+    addRow.appendChild(addBtn);
+    dd.appendChild(addRow);
+
+    anchor.appendChild(btn);
+    anchor.appendChild(dd);
+
+    var customEl = document.createElement("input");
+    customEl.type = "text";
+    customEl.className = "xray-role-custom";
+    customEl.placeholder = "Type the role yourself";
+    customEl.setAttribute("aria-label", "Custom role");
+    customEl.hidden = true;
+
+    wrap.appendChild(anchor);
+    wrap.appendChild(customEl);
+
+    xrayRolePicker = {
+      label: label, btn: btn, btnText: btnText,
+      dd: dd, list: list, customEl: customEl
+    };
+
+    if (xrayRoleCustom) customEl.value = str(xrayValues[label]);
+
+    function addRole() {
+      var val = str(addInput.value);
+      if (!val) return;
+      var at = xrayRoleIndexOf(val);
+      if (at === -1) {
+        xrayRoles.push(val);
+        xraySaveRoles();
+        toast("Role added");
+      } else {
+        // already there, maybe typed in a different case — pick the saved spelling
+        val = xrayRoles[at];
+        toast("That role is saved already");
+      }
+      addInput.value = "";
+      xrayPickRole(val);
+    }
+    addBtn.addEventListener("click", function (e) { e.stopPropagation(); addRole(); });
+    addInput.addEventListener("click", function (e) { e.stopPropagation(); });
+    addInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); addRole(); }
+    });
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (dd.hidden) xrayOpenRoleDd(); else xrayCloseRoleDd();
+    });
+    customEl.addEventListener("input", function () {
+      xrayValues[label] = customEl.value;
+      xrayRenderRoleButton();
+    });
+
+    xrayRenderRoleButton();
+    xrayRenderRoleList();
+    return wrap;
+  }
+
+  function xrayRenderRoleButton() {
+    var p = xrayRolePicker;
+    if (!p) return;
+    var val = str(xrayValues[p.label]);
+    p.btnText.textContent = xrayRoleCustom ? "Custom" : (val || p.label);
+    p.btn.classList.toggle("placeholder", xrayRoleCustom || !val);
+    p.customEl.hidden = !xrayRoleCustom;
+    xrayRenderResult();
+  }
+
+  // pick a saved role (also used right after adding one)
+  function xrayPickRole(role) {
+    var p = xrayRolePicker;
+    if (!p) return;
+    xrayRoleCustom = false;
+    xrayValues[p.label] = role;
+    xrayRoleMenuAt = -1;
+    xrayRoleEditAt = -1;
+    xrayRenderRoleButton();
+    xrayRenderRoleList();
+  }
+
+  function xrayRoleOption(text, isActive, onPick) {
+    var row = document.createElement("div");
+    row.className = "xray-dd-item plain" + (isActive ? " active" : "");
+    var span = document.createElement("span");
+    span.textContent = text;
+    row.appendChild(span);
+    row.addEventListener("click", onPick);
+    return row;
+  }
+
+  function xrayRenderRoleList() {
+    var p = xrayRolePicker;
+    if (!p) return;
+    var listEl = p.list;
+    var keepScroll = p.dd.scrollTop;
+    var openEl = null;
+    listEl.innerHTML = "";
+    var current = str(xrayValues[p.label]);
+
+    listEl.appendChild(xrayRoleOption("Any role \u2014 leave blank", !xrayRoleCustom && !current, function () {
+      xrayRoleCustom = false;
+      xrayValues[p.label] = "";
+      xrayCloseRoleDd();
+      xrayRenderRoleButton();
+      xrayRenderRoleList();
+    }));
+
+    if (!xrayRoles.length) {
+      var empty = document.createElement("div");
+      empty.className = "xray-dd-empty";
+      empty.textContent = "No roles saved \u2014 add one below.";
+      listEl.appendChild(empty);
+    }
+
+    xrayRoles.forEach(function (role, i) {
+      if (xrayRoleEditAt === i) {
+        openEl = listEl.appendChild(xrayInlineEdit(role, function (val) {
+          if (!val) { toast("Give the role a name"); return; }
+          var at = xrayRoleIndexOf(val);
+          if (at !== -1 && at !== i) { toast("That role is saved already"); return; }
+          var old = xrayRoles[i];
+          xrayRoles[i] = val;
+          xraySaveRoles();
+          if (!xrayRoleCustom && str(xrayValues[p.label]) === old) xrayValues[p.label] = val;
+          xrayRoleEditAt = -1;
+          xrayRenderRoleButton();
+          xrayRenderRoleList();
+          toast("Role updated");
+        }, function () {
+          xrayRoleEditAt = -1;
+          xrayRenderRoleList();
+        }));
+        return;
+      }
+
+      var row = document.createElement("div");
+      row.className = "xray-dd-item with-menu" +
+        (!xrayRoleCustom && current && current === role ? " active" : "");
+      var span = document.createElement("span");
+      span.textContent = role;
+      row.appendChild(span);
+      row.addEventListener("click", function () {
+        xrayCloseRoleDd();
+        xrayPickRole(role);
+      });
+      row.appendChild(xrayKebabButton(role, xrayRoleMenuAt === i, function () {
+        xrayRoleMenuAt = (xrayRoleMenuAt === i) ? -1 : i;
+        xrayRoleEditAt = -1;
+        xrayRenderRoleList();
+      }));
+      listEl.appendChild(row);
+
+      if (xrayRoleMenuAt === i) {
+        openEl = listEl.appendChild(xrayActionMenu(function () {
+          xrayRoleMenuAt = -1;
+          xrayRoleEditAt = i;
+          xrayRenderRoleList();
+          var inp = listEl.querySelector(".xray-inline-edit input");
+          if (inp) { inp.focus(); inp.select(); }
+        }, function () {
+          xrayRoleMenuAt = -1;
+          xrayRenderRoleList();
+          confirmDialog({
+            title: "Really delete this role?",
+            body: "\u201c" + role + "\u201d will be taken off your saved roles. This can\u2019t be undone.",
+            confirmLabel: "Delete",
+            onConfirm: function () { xrayDeleteRole(role); }
+          });
+        }));
+      }
+    });
+
+    listEl.appendChild(xrayRoleOption("Custom \u2014 type your own", xrayRoleCustom, function () {
+      xrayRoleCustom = true;
+      xrayValues[p.label] = str(p.customEl.value);
+      xrayCloseRoleDd();
+      xrayRenderRoleButton();
+      xrayRenderRoleList();
+      p.customEl.focus();
+    }));
+
+    p.dd.scrollTop = keepScroll;
+    xrayKeepInView(p.dd, openEl);
+  }
+
+  function xrayDeleteRole(role) {
+    var i = xrayRoleIndexOf(role);
+    if (i === -1) return;
+    xrayRoles.splice(i, 1);
+    xraySaveRoles();
+    var p = xrayRolePicker;
+    if (p && !xrayRoleCustom && str(xrayValues[p.label]) === role) xrayValues[p.label] = "";
+    xrayRoleMenuAt = -1;
+    xrayRoleEditAt = -1;
+    xrayRenderRoleButton();
+    xrayRenderRoleList();
+    toast("Role deleted");
+  }
+
+  function xrayOpenRoleDd() {
+    var p = xrayRolePicker;
+    if (!p) return;
+    xrayCloseMethodDd();
+    xrayCloseHistoryDd();
+    xrayRoleMenuAt = -1;
+    xrayRoleEditAt = -1;
+    xrayRenderRoleList();
+    p.dd.hidden = false;
+    p.btn.setAttribute("aria-expanded", "true");
+  }
+  function xrayCloseRoleDd() {
+    var p = xrayRolePicker;
+    if (!p) return;
+    xrayRoleMenuAt = -1;
+    xrayRoleEditAt = -1;
+    p.dd.hidden = true;
+    p.btn.setAttribute("aria-expanded", "false");
+  }
+
+  function xrayHasAnyValue() {
+    var labels = xrayFieldLabels(xrayCurrentTemplate());
+    for (var i = 0; i < labels.length; i++) {
+      if (str(xrayValues[labels[i]])) return true;
+    }
+    return false;
+  }
+  function xrayRenderResult() {
+    var filled = xrayHasAnyValue();
+    xrayResultText.textContent = filled ? xrayBuildQuery() : "Fill in a field above to build your search";
+    xrayResultEl.classList.toggle("disabled", !filled);
+  }
+
+  function xrayRenderMethodList() {
+    var keepScroll = xrayMethodDd.scrollTop;
+    var openEl = null;
+    xrayMethodList.innerHTML = "";
+    if (!xrayMethods.length) {
+      var empty = document.createElement("div");
+      empty.className = "xray-dd-empty";
+      empty.textContent = "No saved patterns yet — add one below.";
+      xrayMethodList.appendChild(empty);
+      return;
+    }
+    xrayMethods.forEach(function (m, i) {
+      if (xrayMethodEditAt === i) {
+        openEl = xrayMethodList.appendChild(xrayInlineEdit(m, function (val) {
+          if (!val) { toast("Give the pattern some text"); return; }
+          if (xrayFieldLabels(val).length === 0) {
+            toast('Wrap each field in quotes, like "Name"');
+            return;
+          }
+          var at = xrayMethods.indexOf(val);
+          if (at !== -1 && at !== i) { toast("That pattern is saved already"); return; }
+          xrayMethods[i] = val;
+          xrayMethodEditAt = -1;
+          xraySaveMethods();
+          xrayRenderMethodList(); xrayRenderMethodButton();
+          if (i === xraySelected) xrayRenderFields();
+          toast("Pattern updated");
+        }, function () {
+          xrayMethodEditAt = -1;
+          xrayRenderMethodList();
+        }));
+        return;
+      }
+
+      var row = document.createElement("div");
+      row.className = "xray-dd-item with-menu" + (i === xraySelected ? " active" : "");
+      var span = document.createElement("span");
+      span.textContent = m;
+      row.appendChild(span);
+      row.addEventListener("click", function () {
+        xraySelected = i;
+        xraySaveSelected();
+        xrayCloseMethodDd();
+        xrayRenderMethodButton();
+        xrayRenderMethodList();
+        xrayRenderFields();
+      });
+      row.appendChild(xrayKebabButton(m, xrayMethodMenuAt === i, function () {
+        xrayMethodMenuAt = (xrayMethodMenuAt === i) ? -1 : i;
+        xrayMethodEditAt = -1;
+        xrayRenderMethodList();
+      }));
+      xrayMethodList.appendChild(row);
+
+      if (xrayMethodMenuAt === i) {
+        openEl = xrayMethodList.appendChild(xrayActionMenu(function () {
+          xrayMethodMenuAt = -1;
+          xrayMethodEditAt = i;
+          xrayRenderMethodList();
+          var inp = xrayMethodList.querySelector(".xray-inline-edit input");
+          if (inp) { inp.focus(); inp.select(); }
+        }, xrayMethods.length > 1 ? function () {
+          xrayMethodMenuAt = -1;
+          xrayRenderMethodList();
+          confirmDialog({
+            title: "Really delete this pattern?",
+            body: "\u201c" + m + "\u201d will be taken off your saved patterns. This can\u2019t be undone.",
+            confirmLabel: "Delete",
+            onConfirm: function () { xrayDeleteMethod(m); }
+          });
+        } : null));
+      }
+    });
+
+    xrayMethodDd.scrollTop = keepScroll;
+    xrayKeepInView(xrayMethodDd, openEl);
+  }
+
+  function xrayDeleteMethod(pattern) {
+    var i = xrayMethods.indexOf(pattern);
+    if (i === -1 || xrayMethods.length <= 1) return;
+    xrayMethods.splice(i, 1);
+    if (xraySelected >= xrayMethods.length) xraySelected = xrayMethods.length - 1;
+    xrayMethodMenuAt = -1;
+    xrayMethodEditAt = -1;
+    xraySaveMethods(); xraySaveSelected();
+    xrayRenderMethodList(); xrayRenderMethodButton(); xrayRenderFields();
+    toast("Pattern deleted");
+  }
+
+  function xrayAddMethod() {
+    var val = str(xrayNewMethodEl.value);
+    if (!val) return;
+    if (xrayFieldLabels(val).length === 0) {
+      toast('Wrap each field in quotes, like "Name"');
+      return;
+    }
+    var idx = xrayMethods.indexOf(val);
+    if (idx === -1) { xrayMethods.push(val); idx = xrayMethods.length - 1; }
+    xraySelected = idx;
+    xrayMethodMenuAt = -1;
+    xrayMethodEditAt = -1;
+    xrayNewMethodEl.value = "";
+    xraySaveMethods(); xraySaveSelected();
+    xrayRenderMethodList(); xrayRenderMethodButton(); xrayRenderFields();
+    toast("Pattern added");
+  }
+
+  function xrayOpenMethodDd() {
+    xrayCloseHistoryDd();
+    xrayCloseRoleDd();
+    xrayMethodMenuAt = -1;
+    xrayMethodEditAt = -1;
+    xrayRenderMethodList();
+    xrayMethodDd.hidden = false;
+    xrayMethodBtn.setAttribute("aria-expanded", "true");
+  }
+  function xrayCloseMethodDd() {
+    xrayMethodMenuAt = -1;
+    xrayMethodEditAt = -1;
+    xrayMethodDd.hidden = true;
+    xrayMethodBtn.setAttribute("aria-expanded", "false");
+  }
+  function xrayOpenHistoryDd() {
+    xrayCloseMethodDd();
+    xrayCloseRoleDd();
+    xrayRenderHistory();
+    xrayHistoryDd.hidden = false;
+    xrayHistoryBtn.setAttribute("aria-expanded", "true");
+  }
+  function xrayCloseHistoryDd() {
+    xrayHistoryDd.hidden = true;
+    xrayHistoryBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function xrayRenderHistory() {
+    xrayHistoryDd.innerHTML = "";
+    if (!xrayHistory.length) {
+      var empty = document.createElement("div");
+      empty.className = "xray-dd-empty";
+      empty.textContent = "Searches you run will show up here.";
+      xrayHistoryDd.appendChild(empty);
+      return;
+    }
+    xrayHistory.forEach(function (h) {
+      var row = document.createElement("div");
+      row.className = "xray-hist-item";
+      var span = document.createElement("span");
+      span.textContent = h.q;
+      row.appendChild(span);
+      row.addEventListener("click", function () {
+        window.open(h.url, "_blank", "noopener");
+      });
+      xrayHistoryDd.appendChild(row);
+    });
+    var clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "xray-hist-clear";
+    clear.textContent = "Clear history";
+    clear.addEventListener("click", function (e) {
+      e.stopPropagation();
+      xrayHistory = [];
+      xraySaveHistory();
+      xrayRenderHistory();
+    });
+    xrayHistoryDd.appendChild(clear);
+  }
+
+  function xrayRunSearch() {
+    if (!xrayHasAnyValue()) { toast("Fill in at least one field first"); return; }
+    var q = xrayBuildQuery();
+    var url = "https://www.google.com/search?q=" + encodeURIComponent(q);
+    window.open(url, "_blank", "noopener");
+    xrayHistory = xrayHistory.filter(function (h) { return h.q !== q; });
+    xrayHistory.unshift({ q: q, url: url, t: Date.now() });
+    if (xrayHistory.length > 40) xrayHistory.length = 40;
+    xraySaveHistory();
+  }
+
+  function initXray() {
+    xrayLoadMethods();
+    xrayLoadRoles();
+    xrayLoadHistory();
+    xrayRenderMethodButton();
+    xrayRenderMethodList();
+    xrayRenderFields();
+
+    xrayMethodBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (xrayMethodDd.hidden) xrayOpenMethodDd(); else xrayCloseMethodDd();
+    });
+    xrayAddMethodBtn.addEventListener("click", xrayAddMethod);
+    xrayNewMethodEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); xrayAddMethod(); }
+    });
+    xrayResultEl.addEventListener("click", xrayRunSearch);
+    xrayResultEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); xrayRunSearch(); }
+    });
+    xrayHistoryBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (xrayHistoryDd.hidden) xrayOpenHistoryDd(); else xrayCloseHistoryDd();
+    });
+    document.addEventListener("click", function (e) {
+      if (!xrayMethodDd.hidden && !xrayMethodBtn.contains(e.target) && !xrayMethodDd.contains(e.target)) xrayCloseMethodDd();
+      if (!xrayHistoryDd.hidden && !xrayHistoryBtn.contains(e.target) && !xrayHistoryDd.contains(e.target)) xrayCloseHistoryDd();
+      var p = xrayRolePicker;
+      if (p && !p.dd.hidden && !p.btn.contains(e.target) && !p.dd.contains(e.target)) xrayCloseRoleDd();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { xrayCloseMethodDd(); xrayCloseHistoryDd(); xrayCloseRoleDd(); }
+    });
+  }
+  initXray();
+
+  /* ---------- boot ---------- */
+  items = loadLocal();
+  buildFilter();
+  render();
+
+  var activeConfig = storedConfig() || FIREBASE_CONFIG;
+
+  if (activeConfig) {
+    setNote("Connecting to the cloud…");
+    Promise.all([
+      import(FIRESTORE_CDN + "firebase-app.js"),
+      import(FIRESTORE_CDN + "firebase-firestore.js")
+    ]).then(function (mods) {
+      var appMod = mods[0], fsMod = mods[1];
+      var app = appMod.initializeApp(activeConfig);
+      var db = fsMod.getFirestore(app);
+      var docRef = fsMod.doc(db, "tracker", "data");
+      cloud = {
+        docRef: docRef,
+        setDoc: function (ref, data) { return fsMod.setDoc(ref, data); }
+      };
+      setNote(null);
+      fsMod.onSnapshot(docRef, function (snap) {
+        if (snap.metadata && snap.metadata.hasPendingWrites) return;
+        if (snap.exists()) {
+          var data = snap.data() || {};
+          if (!Array.isArray(data.items)) { firstSnap = false; return; }
+          var remote = normalize(data.items);
+          if (firstSnap && localDirty) {
+            var ids = {};
+            remote.forEach(function (r) { ids[r.id] = 1; });
+            var extra = items.filter(function (x) { return !ids[x.id]; });
+            if (extra.length) {
+              items = remote.concat(extra);
+              firstSnap = false;
+              persist(); buildFilter(); render();
+              return;
+            }
+          }
+          firstSnap = false;
+          if (editing) { pendingRemote = remote; return; }
+          items = remote;
+          saveLocal(); buildFilter(); render();
+        } else {
+          firstSnap = false;
+          if (items.length) persist();
+        }
+      }, function () {
+        cloud = null;
+        setNote("Couldn't reach the cloud. Your data is being saved in this browser.");
+      });
+    }).catch(function () {
+      cloud = null;
+      setNote("Cloud setup isn't working. Your data is being saved in this browser.");
+    });
+  } else {
+    setNote("Saved in this browser only. Tap \u201cCloud sync\u201d below to use the same list on every device.");
+  }
+})();
+</script>
+</body>
+</html>
