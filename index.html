@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sangeet Adhikari | Excel Data Cleaning Specialist</title>
+<meta name="description" content="Sangeet Adhikari — Excel Data Cleaning &amp; Data Entry Specialist. Duplicate removal, PDF to Excel, text to columns, conditional formatting. 24-hour delivery, starting at $15 on Fiverr.">
+<meta name="theme-color" content="#04090f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sangeet Adhikari | Excel Data Cleaning Specialist">
+<meta property="og:description" content="Messy spreadsheets in, clean data out. Excel data cleaning, data entry and PDF to Excel — 24-hour delivery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304090f'/%3E%3Cg fill='none' stroke='%230cf2ff' stroke-width='2'%3E%3Crect x='6' y='6' width='20' height='20' rx='2'/%3E%3Cpath d='M6 13h20M6 19h20M13 6v20'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- ============ 3D STAGE (visual only) ============ -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bg-fallback" aria-hidden="true"><div class="bg-floor"></div></div>
+<div class="bg-overlay" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo">SANGEET.XLS</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#functions">Functions</a></li>
+    <li><a href="#before-after">Before &amp; After</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-flex">
+    <div class="hero-content">
+      <div class="hero-pill">Available on Fiverr &middot; Night Shift</div>
+      <h1 class="hero-name">
+        <span class="sr-only">Sangeet Adhikari</span>
+        <span class="hn-row" aria-hidden="true"><span class="ch" style="--i:0">S</span><span class="ch" style="--i:1">A</span><span class="ch" style="--i:2">N</span><span class="ch" style="--i:3">G</span><span class="ch" style="--i:4">E</span><span class="ch" style="--i:5">E</span><span class="ch" style="--i:6">T</span></span>
+        <span class="hn-row gradient-name" aria-hidden="true"><span class="ch" style="--i:7">A</span><span class="ch" style="--i:8">D</span><span class="ch" style="--i:9">H</span><span class="ch" style="--i:10">I</span><span class="ch" style="--i:11">K</span><span class="ch" style="--i:12">A</span><span class="ch" style="--i:13">R</span><span class="ch" style="--i:14">I</span></span>
+      </h1>
+      <p class="hero-role"><strong>Excel Data Cleaning &amp; Data Entry Specialist</strong></p>
+      <p class="hero-sub">I help businesses and individuals worldwide organize, clean, and format their messy spreadsheet data with accuracy, speed, and attention to detail.</p>
+      <div class="hero-stats">
+        <div class="stat-box" style="--i:0"><div class="stat-val"><b data-scramble>100</b><span>%</span></div><div class="stat-lbl">Accuracy</div></div>
+        <div class="stat-box" style="--i:1"><div class="stat-val"><b data-scramble>24</b><span>h</span></div><div class="stat-lbl">Delivery</div></div>
+        <div class="stat-box" style="--i:2"><div class="stat-val"><b data-scramble>&lt;1</b><span>h</span></div><div class="stat-lbl">Response</div></div>
+        <div class="stat-box" style="--i:3"><div class="stat-val"><b data-scramble>$15</b></div><div class="stat-lbl">Starting</div></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#services" class="btn-cyan">See My Services</a>
+        <a href="https://www.fiverr.com/s/EgGZkeq" target="_blank" rel="noopener" class="btn-outline">Hire Me on Fiverr</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-card">
+        <div class="gyro" aria-hidden="true"><i class="gy gy1"></i><i class="gy gy2"></i></div>
+        <div class="hero-photo-frame">
+          <img class="hero-photo-img" src="assets/img/sangeet-hero.jpg" width="733" height="1100" fetchpriority="high" decoding="async" alt="Sangeet Adhikari - Excel Data Cleaning Specialist">
+          <span class="holo" aria-hidden="true"></span>
+          <div class="hero-photo-badge">Sangeet Adhikari &middot; Available Now</div>
+        </div>
+        <div class="orbit-plane" aria-hidden="true">
+          <div class="orbit-path"></div>
+          <div class="orbit">
+            <div class="orb" style="--a:0deg"><div class="fcell fc1">=TRIM(A2)</div></div>
+            <div class="orb" style="--a:60deg"><div class="fcell fc2">=PROPER(B3)</div></div>
+            <div class="orb" style="--a:120deg"><div class="fcell fc3">=CLEAN(C4)</div></div>
+            <div class="orb" style="--a:180deg"><div class="fcell fc4">#N/A &rarr; Fixed!</div></div>
+            <div class="orb" style="--a:240deg"><div class="fcell fc5">=SUBSTITUTE()</div></div>
+            <div class="orb" style="--a:300deg"><div class="fcell fc6">Duplicate &rarr; Removed</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span class="mouse"><span class="wheel"></span></span><span class="cue-txt">Scroll</span></a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="band">
+  <div class="sec-head">
+    <span class="stag">About Me</span>
+    <h2 class="stitle">Who <span class="c">Am I?</span></h2>
+    <div class="sdivider"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-copy rv rv-left">
+      <div class="about-photo-row">
+        <img class="about-headshot" src="assets/img/sangeet-headshot.jpg" width="420" height="420" loading="lazy" decoding="async" alt="Sangeet Adhikari">
+        <div>
+          <div class="about-photo-name">Sangeet Adhikari</div>
+          <div class="about-photo-tag">Excel Data Cleaning Specialist</div>
+        </div>
+      </div>
+      <p class="atext">Hello! I'm <strong>Sangeet Adhikari</strong>, an <strong>Excel Data Cleaning and Data Entry Specialist</strong> from Gonda, Uttar Pradesh. I help individuals and businesses organize, clean, and format their spreadsheets with accuracy and attention to detail.</p>
+      <p class="atext">My services include <strong>Excel Data Cleaning, PDF to Excel conversion, duplicate removal, blank row removal, text to columns, split data, merge cells, extra space removal, conditional formatting,</strong> and spreadsheet formatting.</p>
+      <p class="atext">I focus on <strong>quality work, clear communication,</strong> and <strong>on-time delivery.</strong> I respond within 1 hour and am available every night serving clients worldwide.</p>
+      <table class="info-tbl">
+        <tr><td>&#128100; Name</td><td>Sangeet Adhikari</td></tr>
+        <tr><td>&#128205; Location</td><td>Gonda District, Uttar Pradesh</td></tr>
+        <tr><td>&#128231; Email</td><td>sangeetadhikari178@gmail.com</td></tr>
+        <tr><td>&#128188; Platform</td><td><a class="tlink" href="https://www.fiverr.com/s/EgGZkeq" target="_blank" rel="noopener">Fiverr &#8599;</a></td></tr>
+        <tr><td>&#128279; LinkedIn</td><td><a class="tlink" href="https://www.linkedin.com/in/sangeet-adhikari-00735841a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">View Profile &#8599;</a></td></tr>
+        <tr><td>&#127760; Languages</td><td>Hindi (Fluent) &middot; Bengali (Fluent) &middot; English (Conversational)</td></tr>
+        <tr><td>&#128187; Software</td><td>Microsoft Excel 365 &middot; Windows 11</td></tr>
+        <tr><td>&#128336; Availability</td><td>2 Hours Daily &middot; Night Preferred</td></tr>
+        <tr><td>&#9889; Response</td><td><span class="badge-avail">Within 1 Hour &#10003;</span></td></tr>
+      </table>
+    </div>
+
+    <div class="about-demo rv rv-right">
+      <div class="xldemo" id="xlDemo">
+        <div class="xlbar">
+          <div class="win-ctrls" aria-hidden="true">
+            <div class="wc"><svg viewBox="0 0 10 10"><line x1="2" y1="5" x2="8" y2="5"/></svg></div>
+            <div class="wc"><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6"/></svg></div>
+            <div class="wc"><svg viewBox="0 0 10 10"><line x1="2" y1="2" x2="8" y2="8"/><line x1="8" y1="2" x2="2" y2="8"/></svg></div>
+          </div>
+          <span class="xlbar-fname">Excel_Data_Cleaning_Practice.xlsx</span>
+          <a class="xl-download" href="assets/files/Excel_Data_Cleaning_Practice.xlsx" download="Excel_Data_Cleaning_Practice.xlsx" title="Download the real practice file used in this demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download File
+          </a>
+        </div>
+        <div class="xl-tabs" role="tablist" aria-label="Demo sheet">
+          <button type="button" class="xl-tab active" id="xlTabRaw" role="tab" aria-selected="true" data-xl="raw">Raw Data</button>
+          <button type="button" class="xl-tab" id="xlTabClean" role="tab" aria-selected="false" data-xl="clean">Cleaned &#10003;</button>
+        </div>
+        <div class="xl-head">
+          <div class="xl-hc"></div><div class="xl-hc">A &ndash; Name</div><div class="xl-hc">B &ndash; Email</div><div class="xl-hc">C &ndash; Dept</div>
+        </div>
+
+        <div class="xl-stage">
+          <div class="xl-flip" id="xlFlip">
+            <div class="xl-face xl-face-raw" id="xlBodyRaw">
+              <div class="xl-row"><div class="xl-c num">1</div><div class="xl-c red-c">&nbsp;&nbsp;Priya Singh</div><div class="xl-c red-c">PRIYA@GMAIL.COM</div><div class="xl-c red-c">HR</div></div>
+              <div class="xl-row"><div class="xl-c num">2</div><div class="xl-c">Rohit Gupta</div><div class="xl-c">rohit@gmail.com</div><div class="xl-c">Sales</div></div>
+              <div class="xl-row"><div class="xl-c num">3</div><div class="xl-c red-c">Rohit Gupta</div><div class="xl-c red-c">rohit@gmail.com</div><div class="xl-c red-c">Sales</div></div>
+              <div class="xl-row"><div class="xl-c num">4</div><div class="xl-c red-c">&mdash; blank &mdash;</div><div class="xl-c red-c">sonia@gmail.com</div><div class="xl-c red-c">HR</div></div>
+              <div class="xl-row"><div class="xl-c num">5</div><div class="xl-c">Vikas Mishra</div><div class="xl-c red-c">vikasgmail.com</div><div class="xl-c">IT</div></div>
+              <div class="xl-row"><div class="xl-c num">6</div><div class="xl-c red-c">Pooja&nbsp;&nbsp;Jain</div><div class="xl-c">pooja@gmail.com</div><div class="xl-c">Marketing</div></div>
+              <div class="xl-note bad-note">&#9888; 6 rows &middot; duplicate row &middot; blank name &middot; broken email &middot; extra spaces &middot; case mismatch</div>
+              <div class="fbar"><em>fx</em>&nbsp; =TRIM(A2) &rarr; 5 issues still need fixing &#9888;</div>
+            </div>
+            <div class="xl-face xl-face-clean" id="xlBodyClean" aria-hidden="true">
+              <div class="xl-row"><div class="xl-c num">1</div><div class="xl-c grn-c">Priya Singh</div><div class="xl-c grn-c">priya@gmail.com</div><div class="xl-c grn-c">HR</div></div>
+              <div class="xl-row"><div class="xl-c num">2</div><div class="xl-c grn-c">Rohit Gupta</div><div class="xl-c grn-c">rohit@gmail.com</div><div class="xl-c grn-c">Sales</div></div>
+              <div class="xl-note dup-note">&larr; duplicate row removed (Rohit Gupta)</div>
+              <div class="xl-row"><div class="xl-c num">3</div><div class="xl-c grn-c">Unknown</div><div class="xl-c grn-c">sonia@gmail.com</div><div class="xl-c grn-c">HR</div></div>
+              <div class="xl-row"><div class="xl-c num">4</div><div class="xl-c grn-c">Vikas Mishra</div><div class="xl-c grn-c">vikas@gmail.com</div><div class="xl-c grn-c">IT</div></div>
+              <div class="xl-row"><div class="xl-c num">5</div><div class="xl-c grn-c">Pooja Jain</div><div class="xl-c grn-c">pooja@gmail.com</div><div class="xl-c grn-c">Marketing</div></div>
+              <div class="xl-note good-note">&#10003; 5 rows &middot; 0 errors &middot; duplicate removed &middot; spacing &amp; case fixed &middot; email corrected</div>
+              <div class="fbar"><em>fx</em>&nbsp; =PROPER(TRIM(A2)) &rarr; "Priya Singh" &#10003;</div>
+            </div>
+          </div>
+          <div class="xl-scan" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="sec-head">
+    <span class="stag">What I Do</span>
+    <h2 class="stitle">My <span class="c">Services</span></h2>
+    <div class="sdivider"></div>
+    <p class="sdesc">Here's what I can help you with &mdash; accurate, fast, and reliable Excel work every time.</p>
+  </div>
+  <div class="svc-grid stage3d">
+
+    <div class="svc-card card3d rv rv-depth">
+      <div class="svc-ico"><span>&#129529;</span></div>
+      <div class="svc-name">Excel Data Cleaning</div>
+      <div class="svc-desc">Remove duplicates, fix formatting, standardize text, handle blank rows and extra spaces &mdash; making your spreadsheet perfectly clean and consistent.</div>
+      <div class="svc-tags"><span class="tag tc">Duplicate Removal</span><span class="tag tv">Blank Rows</span><span class="tag tg">Text Fix</span><span class="tag ty">Formatting</span></div>
+    </div>
+
+    <div class="svc-card card3d rv rv-depth">
+      <div class="svc-ico"><span>&#128221;</span></div>
+      <div class="svc-name">Data Entry</div>
+      <div class="svc-desc">Fast and accurate manual data entry into Excel. Organized row-by-row input with consistent formatting, proper alignment, and zero mistakes.</div>
+      <div class="svc-tags"><span class="tag tc">Copy-Paste</span><span class="tag tv">Manual Entry</span><span class="tag tg">Fast Delivery</span><span class="tag ty">Accurate</span></div>
+    </div>
+
+    <div class="svc-card card3d rv rv-depth">
+      <div class="svc-ico"><span>&#128196;</span></div>
+      <div class="svc-name">PDF to Excel</div>
+      <div class="svc-desc">Convert PDF files &mdash; tables, lists, invoices, reports &mdash; into clean, editable Excel spreadsheets with proper column structure and formatting.</div>
+      <div class="svc-tags"><span class="tag tc">Tables</span><span class="tag tv">Invoices</span><span class="tag tg">Reports</span><span class="tag ty">Editable</span></div>
+    </div>
+
+    <div class="svc-card card3d rv rv-depth">
+      <div class="svc-ico"><span>&#9986;</span></div>
+      <div class="svc-name">Text to Columns &amp; Split Data</div>
+      <div class="svc-desc">Split combined data into separate columns &mdash; First Name/Last Name, City/State, Date/Time &mdash; using Excel's tools and formula techniques.</div>
+      <div class="svc-tags"><span class="tag tc">Split Name</span><span class="tag tv">Delimiter</span><span class="tag tg">Structured</span><span class="tag ty">Organized</span></div>
+    </div>
+
+    <div class="svc-card card3d rv rv-depth">
+      <div class="svc-ico"><span>&#127912;</span></div>
+      <div class="svc-name">Conditional Formatting</div>
+      <div class="svc-desc">Highlight duplicates, blank cells, negative values, and important data with color-coded rules so your spreadsheet is visually clear and easy to read.</div>
+      <div class="svc-tags"><span class="tag tc">Highlight Rules</span><span class="tag tv">Color Codes</span><span class="tag tg">Visual Clear</span><span class="tag ty">Alerts</span></div>
+    </div>
+
+    <div class="svc-card card3d rv rv-depth">
+      <div class="svc-ico"><span>&#128279;</span></div>
+      <div class="svc-name">Merge Cells &amp; Formatting</div>
+      <div class="svc-desc">Professional spreadsheet formatting &mdash; merge cells, align data, set consistent fonts, borders, column widths, and row heights for a polished look.</div>
+      <div class="svc-tags"><span class="tag tc">Merge</span><span class="tag tv">Align</span><span class="tag tg">Borders</span><span class="tag ty">Professional</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FUNCTIONS ============ -->
+<section id="functions" class="band">
+  <div class="sec-head">
+    <span class="stag">My Toolkit</span>
+    <h2 class="stitle">Excel <span class="c">Functions</span> I Use</h2>
+    <div class="sdivider"></div>
+    <p class="sdesc">These are the core Excel functions I use daily to clean and transform messy data into structured, usable spreadsheets.</p>
+  </div>
+  <div class="fn-grid stage3d">
+    <div class="fn-card card3d rv rv-door">
+      <div class="fn-title">&#128292; TRIM &mdash; Extra Space Removal</div>
+      <div class="fn-code">=<span class="fn">TRIM</span>(<span class="arg">A2</span>)</div>
+      <div class="fn-desc">Removes all extra spaces from text &mdash; leading, trailing, and double spaces between words. Essential when data comes from copy-paste or web sources.</div>
+      <div class="fn-result">Before: "&nbsp;&nbsp;Sangeet&nbsp;&nbsp;Adhikari&nbsp;&nbsp;" &rarr; After: "Sangeet Adhikari" &#10003;</div>
+    </div>
+    <div class="fn-card card3d rv rv-door">
+      <div class="fn-title">&#129527; CLEAN &mdash; Hidden Character Removal</div>
+      <div class="fn-code">=<span class="fn">CLEAN</span>(<span class="arg">A2</span>)</div>
+      <div class="fn-desc">Removes non-printable characters &mdash; line breaks, tab characters &mdash; that come hidden in data exported from databases or websites.</div>
+      <div class="fn-result">Before: "Sangeet&#10;Adhikari" &rarr; After: "Sangeet Adhikari" &#10003;</div>
+    </div>
+    <div class="fn-card card3d rv rv-door">
+      <div class="fn-title">&#128260; SUBSTITUTE &mdash; Text Replacement</div>
+      <div class="fn-code">=<span class="fn">SUBSTITUTE</span>(<span class="arg">A2</span>,<span class="str">"-"</span>,<span class="str">""</span>)</div>
+      <div class="fn-desc">Replaces specific text inside a cell &mdash; fix typos, replace old codes with new ones, or remove unwanted characters like dashes or slashes.</div>
+      <div class="fn-result">"9876-543210" &rarr; "9876543210" &#10003;</div>
+    </div>
+    <div class="fn-card card3d rv rv-door">
+      <div class="fn-title">&#128288; PROPER &mdash; Text Case Fix</div>
+      <div class="fn-code">=<span class="fn">PROPER</span>(<span class="fn">TRIM</span>(<span class="arg">A2</span>))</div>
+      <div class="fn-desc">Converts text to proper title case. Used with TRIM for double cleaning power. Perfect for name columns.</div>
+      <div class="fn-result">"SANGEET adhikari" &rarr; "Sangeet Adhikari" &#10003;</div>
+    </div>
+    <div class="fn-card card3d rv rv-door">
+      <div class="fn-title">&#128269; Find &amp; Replace</div>
+      <div class="fn-code">Ctrl + H &rarr; <span class="fn">Find</span>: <span class="str">"old"</span> &rarr; <span class="fn">Replace</span>: <span class="str">"new"</span></div>
+      <div class="fn-desc">Bulk-replaces text across thousands of rows in seconds. Useful for correcting misspellings, standardizing category names, and fixing common errors fast.</div>
+      <div class="fn-result">"delhi" &rarr; "Delhi" across all 5,000 rows in 2 seconds &#10003;</div>
+    </div>
+    <div class="fn-card card3d rv rv-door">
+      <div class="fn-title">&#10060; Remove Duplicates</div>
+      <div class="fn-code">Data &rarr; <span class="fn">Remove Duplicates</span> &rarr; Select Columns</div>
+      <div class="fn-desc">Removes duplicate rows from Excel in one click. Can target specific columns so only true duplicates are removed, keeping unique records safe.</div>
+      <div class="fn-result">10,000 rows &rarr; 847 duplicates removed &rarr; 9,153 unique records &#10003;</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEFORE & AFTER ============ -->
+<section id="before-after">
+  <div class="sec-head">
+    <span class="stag">Real Work Examples</span>
+    <h2 class="stitle">Before <span class="c">&amp; After</span></h2>
+    <div class="sdivider"></div>
+    <p class="sdesc">Four real projects, real files. Hover a card to preview, click to open the actual spreadsheet and compare the raw data against the cleaned result.</p>
+  </div>
+
+  <div class="orbit-stage rv rv-rise" id="orbitStage">
+    <div class="orbit-floor" aria-hidden="true"><i></i><i></i></div>
+    <div class="ob-tilt">
+      <div class="ob-ring">
+        <div class="ob-slot" style="--a:0deg">
+          <button type="button" class="dock-card" data-project="p1" aria-label="Open project: Inventory &amp; Stock Data, 1,036 rows">
+            <span class="dock-inner">
+              <span class="dock-card-icon">&#128230;</span>
+              <span class="dock-card-title">Inventory &amp; Stock Data</span>
+              <span class="dock-card-meta">1,036 rows</span>
+              <span class="dock-card-tap">Click to open</span>
+            </span>
+          </button>
+        </div>
+        <div class="ob-slot" style="--a:90deg">
+          <button type="button" class="dock-card" data-project="p2" aria-label="Open project: Customer Ledger Records, 14,038 rows">
+            <span class="dock-inner">
+              <span class="dock-card-icon">&#129534;</span>
+              <span class="dock-card-title">Customer Ledger Records</span>
+              <span class="dock-card-meta">14,038 rows</span>
+              <span class="dock-card-tap">Click to open</span>
+            </span>
+          </button>
+        </div>
+        <div class="ob-slot" style="--a:180deg">
+          <button type="button" class="dock-card" data-project="p3" aria-label="Open project: Employee Attendance, 1,050 rows">
+            <span class="dock-inner">
+              <span class="dock-card-icon">&#128337;</span>
+              <span class="dock-card-title">Employee Attendance</span>
+              <span class="dock-card-meta">1,050 rows</span>
+              <span class="dock-card-tap">Click to open</span>
+            </span>
+          </button>
+        </div>
+        <div class="ob-slot" style="--a:270deg">
+          <button type="button" class="dock-card" data-project="p4" aria-label="Open project: Sales Transactions, 110 rows">
+            <span class="dock-inner">
+              <span class="dock-card-icon">&#128722;</span>
+              <span class="dock-card-title">Sales Transactions</span>
+              <span class="dock-card-meta">110 rows</span>
+              <span class="dock-card-tap">Click to open</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="band">
+  <div class="sec-head">
+    <span class="stag">My Workflow</span>
+    <h2 class="stitle">How I <span class="c">Work</span></h2>
+    <div class="sdivider"></div>
+    <p class="sdesc">Every project follows a clear, professional process to ensure quality results and on-time delivery.</p>
+  </div>
+  <div class="proc-grid stage3d">
+    <div class="proc-track" aria-hidden="true">
+      <div class="proc-run"><div class="proc-mover"><span class="packet"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+    </div>
+    <div class="proc-step rv rv-rise" style="--s:0"><div class="proc-dot"><span>&#128229;</span></div><div class="proc-num">Step 01</div><div class="proc-title">Receive File</div><div class="proc-desc">You share your Excel or PDF file via Fiverr with a description of what needs to be done.</div></div>
+    <div class="proc-step rv rv-rise" style="--s:1"><div class="proc-dot"><span>&#128269;</span></div><div class="proc-num">Step 02</div><div class="proc-title">Data Audit</div><div class="proc-desc">I review your file completely &mdash; check all issues like duplicates, blanks, formatting problems, and inconsistencies.</div></div>
+    <div class="proc-step rv rv-rise" style="--s:2"><div class="proc-dot"><span>&#129529;</span></div><div class="proc-num">Step 03</div><div class="proc-title">Clean Data</div><div class="proc-desc">I apply the right formulas and tools &mdash; TRIM, CLEAN, PROPER, Remove Duplicates &mdash; step by step.</div></div>
+    <div class="proc-step rv rv-rise" style="--s:3"><div class="proc-dot"><span>&#10003;</span></div><div class="proc-num">Step 04</div><div class="proc-title">Quality Check</div><div class="proc-desc">I manually verify samples, test formulas, and double-check the output to ensure zero errors.</div></div>
+    <div class="proc-step rv rv-rise" style="--s:4"><div class="proc-dot"><span>&#128228;</span></div><div class="proc-num">Step 05</div><div class="proc-title">Deliver</div><div class="proc-desc">Clean file delivered within 24 hours with a summary of all changes made. 1 free revision included.</div></div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE ME ============ -->
+<section id="why">
+  <div class="sec-head">
+    <span class="stag">Why Me?</span>
+    <h2 class="stitle">Why <span class="c">Choose Me</span></h2>
+    <div class="sdivider"></div>
+  </div>
+  <div class="why-grid stage3d">
+    <div class="why-card card3d rv rv-domino"><div class="why-ico"><span>&#9889;</span></div><div class="why-name">Fast 24-Hour Delivery</div><div class="why-desc">I deliver your cleaned data within 24 hours. No waiting for days &mdash; your project gets done fast and on time, every time.</div></div>
+    <div class="why-card card3d rv rv-domino"><div class="why-ico"><span>&#127919;</span></div><div class="why-name">100% Accuracy Focus</div><div class="why-desc">I give full attention to every row and column. Each cleaning step is verified manually to ensure zero errors in the final output.</div></div>
+    <div class="why-card card3d rv rv-domino"><div class="why-ico"><span>&#128172;</span></div><div class="why-name">Clear Communication</div><div class="why-desc">I respond within 1 hour and keep you updated throughout. You will always know the status of your project.</div></div>
+    <div class="why-card card3d rv rv-domino"><div class="why-ico"><span>&#128260;</span></div><div class="why-name">Free Revision Included</div><div class="why-desc">Not 100% satisfied? No problem. Every project includes 1 free revision so you get exactly what you need.</div></div>
+    <div class="why-card card3d rv rv-domino"><div class="why-ico"><span>&#127769;</span></div><div class="why-name">Night Availability</div><div class="why-desc">I work nights &mdash; perfect for clients in different time zones. When others are offline, I am working on your project.</div></div>
+    <div class="why-card card3d rv rv-domino"><div class="why-ico"><span>&#128737;</span></div><div class="why-name">Safe &amp; Confidential</div><div class="why-desc">Your data is handled with full confidentiality. Files are only used for the project and never shared with anyone.</div></div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="band">
+  <div class="sec-head">
+    <span class="stag">Packages</span>
+    <h2 class="stitle">Simple <span class="c">Pricing</span></h2>
+    <div class="sdivider"></div>
+    <p class="sdesc">Choose the package that fits your needs &mdash; or build your own custom solution. Both packages include on-time delivery and quality guarantee.</p>
+  </div>
+  <div class="price-grid stage3d">
+
+    <!-- Basic Clean $15 -->
+    <div class="price-card featured rv rv-rise">
+      <span class="pc-shine" aria-hidden="true"></span>
+      <div class="price-badge pb-cyan">&#11088; Most Popular</div>
+      <div class="price-name">BASIC CLEAN</div>
+      <div class="price-amt cyan-price"><small>$</small>15</div>
+      <div class="price-sub">Per Project &middot; 24-Hour Delivery &middot; 1 Free Revision</div>
+      <ul class="price-features">
+        <li>Excel Data Cleaning (standard size)</li>
+        <li>Duplicate Removal</li>
+        <li>Blank Row Removal</li>
+        <li>Text Standardization (TRIM, PROPER, CLEAN)</li>
+        <li>Extra Space Removal</li>
+        <li>Basic Conditional Formatting</li>
+        <li>Spreadsheet Formatting &amp; Alignment</li>
+        <li>Text to Columns &amp; Data Splitting</li>
+        <li>Merge Cells &amp; Professional Layout</li>
+        <li>PDF to Excel Conversion</li>
+        <li>Delivered as .xlsx file</li>
+        <li>1 Free Revision Included</li>
+        <li>Response within 1 Hour</li>
+      </ul>
+
+      <div class="also-can">
+        <div class="also-can-title">&#10024; I Also Know &amp; Can Do</div>
+        <div class="also-can-list">
+          <span class="also-tag">&#9989; VLOOKUP / HLOOKUP</span>
+          <span class="also-tag">&#9989; INDEX &amp; MATCH</span>
+          <span class="also-tag">&#9989; IFERROR Handling</span>
+          <span class="also-tag">&#9989; COUNTIF / SUMIF</span>
+          <span class="also-tag">&#9989; IF Nested Formulas</span>
+          <span class="also-tag">&#9989; Data Validation Rules</span>
+          <span class="also-tag">&#9989; Flash Fill</span>
+          <span class="also-tag">&#9989; Freeze Panes</span>
+          <span class="also-tag">&#9989; Filter &amp; Sort</span>
+          <span class="also-tag">&#9989; Number Formatting</span>
+          <span class="also-tag">&#9989; Date Formatting</span>
+          <span class="also-tag">&#9989; Cell Protection</span>
+        </div>
+      </div>
+
+      <div class="price-btn-row">
+        <a href="https://www.fiverr.com/s/EgGZkeq" target="_blank" rel="noopener" class="price-cta cta-fiverr">&#127381; Order on Fiverr</a>
+        <a href="mailto:sangeetadhikari178@gmail.com?subject=%2415%20Package%20-%20Excel%20Data%20Cleaning&amp;body=Hi%20Sangeet%2C%20I%20am%20interested%20in%20the%20%2415%20Basic%20Clean%20Package.%20Please%20let%20me%20know%20how%20we%20can%20get%20started." class="price-cta cta-email">&#9993; Email Me</a>
+      </div>
+    </div>
+
+    <!-- Custom Package -->
+    <div class="price-card custom-pkg rv rv-rise">
+      <span class="pc-shine" aria-hidden="true"></span>
+      <div class="price-badge pb-violet">&#9881; Flexible</div>
+      <div class="price-name">CUSTOM PACKAGE</div>
+      <div class="price-amt violet-price">Custom</div>
+      <div class="price-sub">Tailored to Your Needs &middot; Contact to Discuss</div>
+      <ul class="price-features">
+        <li>Large or complex datasets (50k+ rows)</li>
+        <li>PDF to Excel (multi-page documents)</li>
+        <li>Multiple services combined</li>
+        <li>Advanced conditional formatting rules</li>
+        <li>Bulk data entry projects</li>
+        <li>Recurring / ongoing work</li>
+        <li>Priority turnaround time</li>
+        <li>Dedicated communication channel</li>
+        <li>Multiple revisions</li>
+        <li>Custom delivery timeline</li>
+      </ul>
+
+      <div class="also-can violet">
+        <div class="also-can-title">&#10024; I Also Know &amp; Can Do</div>
+        <div class="also-can-list">
+          <span class="also-tag">&#9989; Pivot Tables</span>
+          <span class="also-tag">&#9989; Power Query</span>
+          <span class="also-tag">&#9989; Advanced Filters</span>
+          <span class="also-tag">&#9989; Multi-sheet Work</span>
+          <span class="also-tag">&#9989; Large File Handling</span>
+          <span class="also-tag">&#9989; Bulk Processing</span>
+        </div>
+      </div>
+
+      <a href="mailto:sangeetadhikari178@gmail.com?subject=Custom%20Package%20-%20Excel%20Data%20Cleaning&amp;body=Hi%20Sangeet%2C%20I%20am%20interested%20in%20a%20Custom%20Package.%20Please%20let%20me%20know%20about%20pricing%20and%20timeline." class="price-cta cta-email cta-custom">&#9993; Email Me for Custom Quote</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ TARGET CLIENTS ============ -->
+<section id="clients">
+  <div class="sec-head">
+    <span class="stag">Who I Help</span>
+    <h2 class="stitle">My Target <span class="c">Clients</span></h2>
+    <div class="sdivider"></div>
+    <p class="sdesc">I work with a wide range of clients &mdash; anyone who has Excel data that needs to be cleaned, organized, or formatted.</p>
+  </div>
+  <div class="drum-stage rv rv-rise">
+    <div class="drum-rim top" aria-hidden="true"></div>
+    <div class="drum">
+      <div class="client-chip" style="--i:0"><div class="client-ico">&#127962;</div><div><div class="client-name">Businesses</div><div class="client-note">Sales &amp; Business Data</div></div></div>
+      <div class="client-chip" style="--i:1"><div class="client-ico">&#128722;</div><div><div class="client-name">Amazon Sellers</div><div class="client-note">Product Lists &amp; Inventory</div></div></div>
+      <div class="client-chip" style="--i:2"><div class="client-ico">&#127978;</div><div><div class="client-name">Shop Owners</div><div class="client-note">Customer &amp; Stock Data</div></div></div>
+      <div class="client-chip" style="--i:3"><div class="client-ico">&#128218;</div><div><div class="client-name">Teachers</div><div class="client-note">Student &amp; Grade Records</div></div></div>
+      <div class="client-chip" style="--i:4"><div class="client-ico">&#127980;</div><div><div class="client-name">Agencies</div><div class="client-note">Bulk Data Processing</div></div></div>
+      <div class="client-chip" style="--i:5"><div class="client-ico">&#128188;</div><div><div class="client-name">Small Business</div><div class="client-note">All Excel Needs</div></div></div>
+    </div>
+    <div class="drum-rim bottom" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="band">
+  <div class="sec-head">
+    <span class="stag">Get In Touch</span>
+    <h2 class="stitle">Contact <span class="c">Me</span></h2>
+    <div class="sdivider"></div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <p class="atext contact-lead">Have messy Excel data? Need a clean spreadsheet fast? Send me a message and I will get back to you <strong>within 1 hour.</strong> First consultation is free!</p>
+      <div class="contact-items stage3d">
+        <div class="ci card3d rv rv-left"><div class="ci-ico">&#128231;</div><div><div class="ci-lbl">Email</div><div class="ci-val">sangeetadhikari178@gmail.com</div></div></div>
+        <div class="ci card3d rv rv-left"><div class="ci-ico">&#128188;</div><div><div class="ci-lbl">Freelance Platform</div><div class="ci-val"><a class="tlink" href="https://www.fiverr.com/s/EgGZkeq" target="_blank" rel="noopener">View My Fiverr Profile &#8599;</a> &middot; <a class="tlink" href="https://www.linkedin.com/in/sangeet-adhikari-00735841a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">View My LinkedIn &#8599;</a></div></div></div>
+        <div class="ci card3d rv rv-left"><div class="ci-ico">&#128205;</div><div><div class="ci-lbl">Location</div><div class="ci-val">Gonda District, Uttar Pradesh, India</div></div></div>
+        <div class="ci card3d rv rv-left"><div class="ci-ico">&#127769;</div><div><div class="ci-lbl">Working Hours</div><div class="ci-val">Night Shift &middot; 2 Hours Daily</div></div></div>
+        <div class="ci card3d rv rv-left"><div class="ci-ico">&#9889;</div><div><div class="ci-lbl">Response Time</div><div class="ci-val ok">Within 1 Hour &#10003;</div></div></div>
+      </div>
+    </div>
+    <div>
+      <form id="contactForm" class="contact-form stage3d" novalidate>
+        <div class="form-group rv rv-right">
+          <label class="form-label" for="cf_name">Your Name</label>
+          <input type="text" id="cf_name" class="form-input" placeholder="e.g. Rahul Kumar" autocomplete="name">
+        </div>
+        <div class="form-group rv rv-right">
+          <label class="form-label" for="cf_email">Email Address</label>
+          <input type="email" id="cf_email" class="form-input" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group rv rv-right">
+          <label class="form-label" for="cf_package">Package Interested In</label>
+          <select id="cf_package" class="form-select">
+            <option value="">Select a package...</option>
+            <option value="$15 Basic Clean Package">$15 Basic Clean Package</option>
+            <option value="Custom Package">Custom Package</option>
+          </select>
+        </div>
+        <div class="form-group rv rv-right">
+          <label class="form-label" for="cf_service">What do you need?</label>
+          <input type="text" id="cf_service" class="form-input" placeholder="e.g. Clean 5,000 rows of customer data">
+        </div>
+        <div class="form-group rv rv-right">
+          <label class="form-label" for="cf_message">Message</label>
+          <textarea id="cf_message" class="form-textarea" placeholder="Describe your data problem — file size, issues, deadline..."></textarea>
+        </div>
+        <button type="submit" class="btn-cyan btn-send">&#9993; Send Message &mdash; Reply in 1 Hour</button>
+        <div class="form-success" id="formSuccess" role="status" hidden>&#10003; Your email client has opened! Please press Send to deliver your message.</div>
+        <div class="form-error" id="formError" role="alert" hidden>&#9888; Please fill Name and Message before sending.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-logo">SANGEET.XLS</div>
+  <div class="footer-copy">&copy; 2025 <strong>Sangeet Adhikari</strong> &mdash; Excel Data Cleaning Specialist &middot; Gonda, UP &middot; Available on Fiverr &middot; Serving clients worldwide</div>
+  <div class="social-row">
+    <a href="#" class="soc">&#128188;</a>
+    <a href="#" class="soc">&#128240;</a>
+    <a href="#" class="soc">&#128038;</a>
+  </div>
+</footer>
+
+<!-- ============ PROJECT VIEWER (3D modal) ============ -->
+<div class="pm-overlay" id="pmOverlay" hidden>
+  <div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pmFname">
+    <div class="pm-topbar">
+      <div class="pm-winctrls" aria-hidden="true"><span class="pm-dot r"></span><span class="pm-dot y"></span><span class="pm-dot g"></span></div>
+      <span class="pm-fname" id="pmFname">file.xlsx</span>
+      <a class="xl-download" id="pmDownload" href="assets/files/Inventory_Stock_Data.xlsx" download>&#8681; Download File</a>
+      <button type="button" class="pm-close" id="pmClose" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <div class="pm-tabs" role="tablist" aria-label="Before or after cleaning">
+      <button type="button" class="pm-tab active" id="pmTabRaw" role="tab" aria-selected="true" data-tab="raw">Before<span class="pm-badge" id="pmBadgeRaw"></span></button>
+      <button type="button" class="pm-tab" id="pmTabClean" role="tab" aria-selected="false" data-tab="clean">After<span class="pm-badge" id="pmBadgeClean"></span></button>
+    </div>
+    <div class="pm-body" id="pmBody" tabindex="0"></div>
+    <div class="pm-note" id="pmNote"></div>
+  </div>
+</div>
+
+</body>
+</html>
